@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 周报 · 2026 年 11 月 29 日（周回顾）</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f5f7fa;color:#1f2937;line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px 60px}
+.hero{background:linear-gradient(135deg,#1e3a8a 0%,#4338ca 55%,#6d28d9 100%);color:#fff;padding:42px 18px 34px;border-radius:0 0 22px 22px}
+.hero .inner{max-width:1100px;margin:0 auto}
+.eyebrow{font-size:13px;letter-spacing:3px;opacity:.85;text-transform:uppercase}
+.hero h1{font-size:30px;margin:8px 0 4px;font-weight:800}
+.hero .sub{opacity:.9;font-size:15px}
+.stat-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:9px 13px;font-size:13px}
+.stat b{font-size:20px;display:block}
+.sec-line{margin-top:10px;font-size:13px;opacity:.9}
+.profile{margin-top:12px;font-size:12.5px;opacity:.82;border-top:1px solid rgba(255,255,255,.2);padding-top:10px}
+.lead{margin-top:16px;background:rgba(255,255,255,.1);border-left:3px solid #fbbf24;padding:12px 16px;border-radius:8px;font-size:15px}
+.lead .lt{font-weight:700;color:#fde68a}
+.nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e5e7eb;padding:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.nav .inner{max-width:1100px;margin:0 auto;padding:0 18px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.filters button{border:1px solid #e5e7eb;background:#f8fafc;color:#374151;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;transition:.15s}
+.filters button:hover{border-color:#94a3b8}
+.filters button.on{background:#111827;color:#fff;border-color:#111827}
+.anchors{display:flex;gap:8px;flex-wrap:wrap}
+.nav-pill{--c:#333;text-decoration:none;color:#374151;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:999px;padding:5px 11px;font-size:12.5px;display:inline-flex;align-items:center;gap:6px}
+.nav-pill:hover{border-color:var(--c);color:var(--c)}
+.nav-pill b{background:var(--c);color:#fff;border-radius:999px;padding:0 7px;font-size:12px}
+.radar{margin-top:30px;background:#fff;border:1px solid #e8ecf3;border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(15,23,42,.05)}
+.radar-head{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:#111827;margin-bottom:4px}
+.radar-head .badge{font-size:12px;font-weight:600;color:#7c3aed;background:#f3e8ff;border-radius:999px;padding:2px 9px}
+.radar-desc{font-size:13px;color:#64748b;margin-bottom:12px}
+.radar-row{display:flex;gap:14px;padding:12px 0;border-top:1px dashed #e8ecf3}
+.radar-row:first-of-type{border-top:0}
+.r-rank{font-size:22px;font-weight:800;color:#c7d2fe;min-width:34px}
+.r-body{flex:1;min-width:0}
+.r-title{font-size:15.5px;font-weight:700;color:#0f172a;text-decoration:none;display:block}
+.r-title:hover{color:#2563eb}
+.r-meta{font-size:12.5px;color:#64748b;margin:3px 0}
+.r-jump{color:#2563eb;text-decoration:none;margin-left:6px}
+.r-insp{font-size:13px;color:#7c3aed;background:#faf5ff;border-left:2px solid #c4b5fd;padding:5px 10px;border-radius:0 6px 6px 0;margin-top:5px}
+.section{margin-top:34px}
+.sec-head{display:flex;align-items:center;gap:10px;font-size:21px;color:#111827;padding-bottom:8px;border-bottom:2px solid var(--c);margin-bottom:16px}
+.sec-head .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.sec-count{margin-left:auto;background:var(--c);color:#fff;font-size:13px;border-radius:999px;padding:2px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #eceef1;border-radius:14px;padding:16px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:9px;transition:.18s;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.1);border-color:#cbd5e1}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.num{background:#111827;color:#fff;font-weight:700;font-size:13px;min-width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.src-chip{font-size:12px;color:#475569;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:999px;padding:3px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:78%}
+.card-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.time{font-size:12px;color:#94a3b8}
+.tag{font-size:11.5px;border-radius:999px;padding:1px 7px;border:1px solid transparent}
+.tag.dom{background:#dcfce7;color:#15803d;border-color:#bbf7d0}
+.tag.ovs{background:#f1f5f9;color:#64748b;border-color:#e2e8f0}
+.tag.pol{background:#fef3c7;color:#b45309;border-color:#fde68a}
+.tag.eco{background:#e0f2fe;color:#0369a1;border-color:#bae6fd}
+.tag.rel{background:#ede9fe;color:#6d28d9;border-color:#ddd6fe}
+.tag.muted{background:#f8fafc;color:#94a3b8;border-color:#eef2f7}
+.tag.score{background:#111827;color:#fff}
+.card-title{font-size:16px;font-weight:700;line-height:1.45;color:#0f172a}
+.card-sum{font-size:14px;color:#475569;flex:1}
+.card-link{font-size:13px;color:#2563eb;font-weight:600}
+.empty{grid-column:1/-1;text-align:center;color:#94a3b8;padding:28px;border:1px dashed #d8dee6;border-radius:12px;background:#fafbfc}
+footer{margin-top:46px;padding-top:18px;border-top:1px solid #e5e7eb;font-size:13px;color:#64748b;text-align:center}
+footer a{color:#2563eb;text-decoration:none}
+@media(max-width:520px){.hero h1{font-size:23px}.grid{grid-template-columns:1fr}.r-rank{min-width:26px;font-size:18px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="inner">
+  <div class="eyebrow">AI HOT · 个性化周报</div>
+  <h1>2026 年 11 月 29 日（周回顾）</h1>
+  <div class="sub">滚动聚合近 7 天（11 月 23 日 ~ 11 月 29 日）· 共 50 条（已去重）· 国内 33 条</div>
+  <div class="stat-row">
+    <div class="stat">总条数<b>50</b></div>
+    <div class="stat">国内<b>33</b></div>
+    <div class="stat">政策/协议<b>16</b></div>
+    <div class="stat">★ AI4Science<b>29</b></div>
+  </div>
+  <div class="sec-line">模型发布/更新 10 · 产品发布/更新 10 · 行业动态 10 · 论文研究 10 · 技巧与观点 10</div>
+  
+  <div class="profile">加权画像：AI4Science 相关性 &gt; 政策/协议 &gt; 国内 &gt; 热度 · 已去重，含未入精选条目（标签标注）</div>
+</div></header>
+
+<nav class="nav"><div class="inner">
+  <div class="filters">
+    <button data-f="all" class="on">全部</button>
+    <button data-f="dom">只看国内</button>
+    <button data-f="pol">政策 / 协议</button>
+    <button data-f="rel">★ 与我相关</button>
+  </div>
+  <div class="anchors"><a class="nav-pill" href="#radar" style="--c:#7c3aed">灵感雷达<b>8</b></a><a class="nav-pill" href="#sec-0" style="--c:#2563eb">模型发布/更新<b>10</b></a><a class="nav-pill" href="#sec-1" style="--c:#7c3aed">产品发布/更新<b>10</b></a><a class="nav-pill" href="#sec-2" style="--c:#0d9488">行业动态<b>10</b></a><a class="nav-pill" href="#sec-3" style="--c:#d97706">论文研究<b>10</b></a><a class="nav-pill" href="#sec-4" style="--c:#db2777">技巧与观点<b>10</b></a></div>
+</div></nav>
+
+<main class="wrap">
+  <section id="radar" class="radar">
+    <div class="radar-head">灵感雷达 <span class="badge">按你的画像加权</span></div>
+    <div class="radar-desc">从本期条目中挑出与你最相关、或最可能触发项目灵感的前 8 条，附规则化「可借鉴」提示。</div>
+        <div class="radar-row" data-dom="1" data-pol="1" data-rel="1">
+      <div class="r-rank">01</div>
+      <div class="r-body">
+        <a class="r-title" href="#c1" title="跳到下方第 1 条">蚂蚁集团开源医疗模型 LingSante-3.1-flash：560B 参数 MoE、25B 激活、1M 上下文</a>
+        <div class="r-meta">MarkTechPost（RSS） · 昨天 17:45 · 相关 90</div>
+        <div class="r-insp">可借鉴：理论 / 方法线索，可跟踪其假设、评测方式与可复现性。</div>
+      </div>
+    </div>    <div class="radar-row" data-dom="1" data-pol="0" data-rel="1">
+      <div class="r-rank">02</div>
+      <div class="r-body">
+        <a class="r-title" href="#c11" title="跳到下方第 11 条">腾讯开源模型 Hy4 Flash 上线 Fireworks serverless</a>
+        <div class="r-meta">Fireworks AI（网页） · 11 月 25 日 00:00 · 相关 74</div>
+        <div class="r-insp">可借鉴：理论 / 方法线索，可跟踪其假设、评测方式与可复现性。</div>
+      </div>
+    </div>    <div class="radar-row" data-dom="1" data-pol="0" data-rel="1">
+      <div class="r-rank">03</div>
+      <div class="r-body">
+        <a class="r-title" href="#c2" title="跳到下方第 2 条">面壁智能 OpenBMB 感谢社区对 VoxCPM2 语音模型的详细报道</a>
+        <div class="r-meta">X：面壁智能 OpenBMB (@OpenBMB) · 11 月 27 日 15:11 · 相关 71</div>
+        <div class="r-insp">可借鉴：理论 / 方法线索，可跟踪其假设、评测方式与可复现性。</div>
+      </div>
+    </div>    <div class="radar-row" data-dom="1" data-pol="0" data-rel="1">
+      <div class="r-rank">04</div>
+      <div class="r-body">
+        <a class="r-title" href="#c41" title="跳到下方第 41 条">Hugging Face 教程：用 Qwen3-0.6B 训练四智能体集群学会通信</a>
+        <div class="r-meta">Hugging Face 官方团队博客 · 11 月 26 日 08:00 · 相关 71</div>
+        <div class="r-insp">可借鉴：理论 / 方法线索，可跟踪其假设、评测方式与可复现性。</div>
+      </div>
+    </div>    <div class="radar-row" data-dom="0" data-pol="1" data-rel="1">
+      <div class="r-rank">05</div>
+      <div class="r-body">
+        <a class="r-title" href="#c21" title="跳到下方第 21 条">Hugging Face CEO：后训练开源模型可低成本达到前沿水平</a>
+        <div class="r-meta">X：Clément Delangue（Hugging Face CEO） (@ClementDelangue) · 11 月 27 日 22:56 · 相关 70</div>
+        <div class="r-insp">可借鉴：理论 / 方法线索，可跟踪其假设、评测方式与可复现性。</div>
+      </div>
+    </div>    <div class="radar-row" data-dom="1" data-pol="0" data-rel="1">
+      <div class="r-rank">06</div>
+      <div class="r-body">
+        <a class="r-title" href="#c12" title="跳到下方第 12 条">腾讯开源 DFly2：复用目标模型稀疏 KV Cache 的投机解码器</a>
+        <div class="r-meta">MarkTechPost（RSS） · 11 月 27 日 11:31 · 相关 66</div>
+        <div class="r-insp">可借鉴：理论 / 方法线索，可跟踪其假设、评测方式与可复现性。</div>
+      </div>
+    </div>    <div class="radar-row" data-dom="1" data-pol="0" data-rel="1">
+      <div class="r-rank">07</div>
+      <div class="r-body">
+        <a class="r-title" href="#c22" title="跳到下方第 22 条">Kimi 开放免费 API 额度支持全球科研</a>
+        <div class="r-meta">X：Kimi.ai (@Kimi_Moonshot) · 11 月 27 日 11:22 · 相关 65</div>
+        <div class="r-insp">可借鉴：理论 / 方法线索，可跟踪其假设、评测方式与可复现性。</div>
+      </div>
+    </div>    <div class="radar-row" data-dom="1" data-pol="0" data-rel="1">
+      <div class="r-rank">08</div>
+      <div class="r-body">
+        <a class="r-title" href="#c23" title="跳到下方第 23 条">The Information：美国收紧芯片与 token 获取，中国 AI 实验室预期与美差距扩大</a>
+        <div class="r-meta">X：Rohan Paul (@rohanpaul_ai) · 11 月 26 日 13:33 · 相关 64</div>
+        <div class="r-insp">可借鉴：理论 / 方法线索，可跟踪其假设、评测方式与可复现性。</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-0" class="section"><h2 class="sec-head" style="--c:#2563eb"><span class="dot" style="background:#2563eb"></span>模型发布/更新<span class="sec-count">10</span></h2><div class="grid">    <a class="card" id="c1" href="https://www.marktechpost.com/2026/11/28/ant-group-lingsante-3-1-flash-open-source-medical-ai/" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="1" data-rel="1">
+      <div class="card-top"><span class="num">1</span><span class="src-chip">MarkTechPost（RSS）</span></div>
+      <div class="card-meta"><span class="time">昨天 17:45</span><span class="tag dom">国内</span><span class="tag pol">政策/协议</span><span class="tag eco">开源/生态</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 90</span></div>
+      <h3 class="card-title">蚂蚁集团开源医疗模型 LingSante-3.1-flash：560B 参数 MoE、25B 激活、1M 上下文</h3>
+      <p class="card-sum">蚂蚁集团开源医疗 AI 模型家族 LingSante，旗舰 LingSante-3.1-flash 为 560B 总参…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c2" href="https://aihot.news/items/y2kru3axem8ys1gmdo1ygakr4" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">2</span><span class="src-chip">X：面壁智能 OpenBMB (@OpenBMB)</span></div>
+      <div class="card-meta"><span class="time">11 月 27 日 15:11</span><span class="tag dom">国内</span><span class="tag eco">开源/生态</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 71</span></div>
+      <h3 class="card-title">面壁智能 OpenBMB 感谢社区对 VoxCPM2 语音模型的详细报道</h3>
+      <p class="card-sum">面壁智能 OpenBMB 转发并感谢 @tau_home 对其开源语音合成模型 VoxCPM2 的详细介绍，表示期待全…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c3" href="https://aihot.news/items/fqaisbasw72zd1s8ppl5xwozy" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">3</span><span class="src-chip">X：腾讯混元 (@TencentHunyuan)</span></div>
+      <div class="card-meta"><span class="time">11 月 27 日 18:28</span><span class="tag dom">国内</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 60</span></div>
+      <h3 class="card-title">腾讯混元 Hy-MT3-30B-A3B 发布 GGUF 版本，支持 llama.cpp 本地部署</h3>
+      <p class="card-sum">腾讯混元发布 Hy-MT3-30B-A3B 的 GGUF 版本，提供 IQ2、Q4_K_M、Q8_0 量化，可通过 l…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c4" href="https://www.ithome.com/1/033/282.htm" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">4</span><span class="src-chip">IT之家·人工智能</span></div>
+      <div class="card-meta"><span class="time">11 月 27 日 11:44</span><span class="tag dom">国内</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 59</span></div>
+      <h3 class="card-title">腾讯混元发布 3D 生成大模型 Hy3D 3.6，面向专业 3D 创作</h3>
+      <p class="card-sum">腾讯混元 11 月 27 日发布 3D 生成大模型 Hy3D 3.6，面向专业 3D 创作，重点优化高模和 PBR 材…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c5" href="https://www.ithome.com/1/033/614.htm" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">5</span><span class="src-chip">IT之家·人工智能</span></div>
+      <div class="card-meta"><span class="time">11 月 27 日 17:13</span><span class="tag dom">国内</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 57</span></div>
+      <h3 class="card-title">小米汽车世界模型 2.0 发布，已在实际业务场景中落地</h3>
+      <p class="card-sum">小米汽车发布 Xiaomi Auto World Model 2.0，支持 1—7 路摄像头视角，训练语料达 1,26…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c6" href="https://aihot.news/items/ylsyb4n9bzgdyb86su1yplzgw" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">6</span><span class="src-chip">X：fal (@fal)</span></div>
+      <div class="card-meta"><span class="time">11 月 26 日 07:07</span><span class="tag dom">国内</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 57</span></div>
+      <h3 class="card-title">fal 后训练 MiniMax H3 Max 登顶机器人操作榜</h3>
+      <p class="card-sum">在 fal 构建模型最酷的部分之一，就是看到生成式媒体如何超越媒体本身。
+
+我们后训练的 MiniMax H3 Max…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c7" href="https://www.minimax.io/blog/minimax-h3-family" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="0">
+      <div class="card-top"><span class="num">7</span><span class="src-chip">MiniMax：Blog（网页）</span></div>
+      <div class="card-meta"><span class="time">11 月 26 日 20:00</span><span class="tag dom">国内</span><span class="tag eco">开源/生态</span><span class="tag score">相关 48</span></div>
+      <h3 class="card-title">MiniMax 推出 H3 Family：旗舰与扩展视频图像模型</h3>
+      <p class="card-sum">MiniMax 发布 H3 Family，包含旗舰 H3、H3-Highspeed、H3-Lite、H3-Image …</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c8" href="https://aihot.news/items/v8x8xry87xlxcowmt4sdaed49" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">8</span><span class="src-chip">X：Thinking Machines (@thinkymachines)</span></div>
+      <div class="card-meta"><span class="time">11 月 26 日 04:42</span><span class="tag ovs">海外</span><span class="tag eco">开源/生态</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 48</span></div>
+      <h3 class="card-title">Thinking Machines 发布 26B MoE 模型 Inkling 2 Mini，提供适配 NVIDIA DGX Spark 的 NVFP4 检查点</h3>
+      <p class="card-sum">Thinking Machines 发布其最小的 looped transformer 模型 Inkling 2 Mi…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c9" href="https://huggingface.co/inclusionAI/Ming-Image-0.2-Design" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="0">
+      <div class="card-top"><span class="num">9</span><span class="src-chip">蚂蚁 inclusionAI：HuggingFace 新模型</span></div>
+      <div class="card-meta"><span class="time">11 月 25 日 12:02</span><span class="tag dom">国内</span><span class="tag eco">开源/生态</span><span class="tag score">相关 45</span></div>
+      <h3 class="card-title">蚂蚁 inclusionAI 开源 Ming-Image-0.2-Design 图像生成模型</h3>
+      <p class="card-sum">蚂蚁 inclusionAI 在 Hugging Face 发布并开源 Ming-Image-0.2-Design，改…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c10" href="https://www.ithome.com/1/033/649.htm" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="0">
+      <div class="card-top"><span class="num">10</span><span class="src-chip">IT之家·人工智能</span></div>
+      <div class="card-meta"><span class="time">11 月 27 日 18:05</span><span class="tag dom">国内</span><span class="tag eco">开源/生态</span><span class="tag muted">未入精选</span><span class="tag score">相关 43</span></div>
+      <h3 class="card-title">微信视觉团队开源 WeMM-Ecom 多模态模型家族，覆盖 0.8B 到 35B-A3B 五款规格</h3>
+      <p class="card-sum">腾讯微信视觉团队开源多模态基础模型家族 WeMM-Ecom，涵盖 0.8B、2B、4B、9B 四款稠密模型和 35B-…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a></div></section><section id="sec-1" class="section"><h2 class="sec-head" style="--c:#7c3aed"><span class="dot" style="background:#7c3aed"></span>产品发布/更新<span class="sec-count">10</span></h2><div class="grid">    <a class="card" id="c11" href="https://fireworks.ai/blog/hy4-flash-on-fireworks/" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">11</span><span class="src-chip">Fireworks AI（网页）</span></div>
+      <div class="card-meta"><span class="time">11 月 25 日 00:00</span><span class="tag dom">国内</span><span class="tag eco">开源/生态</span><span class="tag rel">★ AI4Science</span><span class="tag score">相关 74</span></div>
+      <h3 class="card-title">腾讯开源模型 Hy4 Flash 上线 Fireworks serverless</h3>
+      <p class="card-sum">腾讯新开源模型 Hy4 Flash 现已在 Fireworks serverless 上可用。该模型为 MoE 架构，…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c12" href="https://www.marktechpost.com/2026/11/26/tencent-dfly2-speculative-decoding-sparse-models/" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">12</span><span class="src-chip">MarkTechPost（RSS）</span></div>
+      <div class="card-meta"><span class="time">11 月 27 日 11:31</span><span class="tag dom">国内</span><span class="tag eco">开源/生态</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 66</span></div>
+      <h3 class="card-title">腾讯开源 DFly2：复用目标模型稀疏 KV Cache 的投机解码器</h3>
+      <p class="card-sum">腾讯开源投机解码器 DFly2，其草稿层不保留自己的 KV Cache，而是复用目标模型的稀疏 KV Cache 与 …</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c13" href="https://aihot.news/items/tjhfc1unrskicp0h1k1jj7he8" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">13</span><span class="src-chip">X：Aravind Srinivas（Perplexity CEO） (@AravSrinivas)</span></div>
+      <div class="card-meta"><span class="time">11 月 26 日 07:22</span><span class="tag ovs">海外</span><span class="tag eco">开源/生态</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 49</span></div>
+      <h3 class="card-title">Perplexity Time Machine 上线 Search 与 Context API，将推出时间快照沙盒</h3>
+      <p class="card-sum">Perplexity CEO Aravind Srinivas 表示，Perplexity Time Machine …</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c14" href="https://aihot.news/items/s4b9u1azhr00j57zzrkgyedtt" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="1" data-rel="0">
+      <div class="card-top"><span class="num">14</span><span class="src-chip">X：Unsloth (@UnslothAI)</span></div>
+      <div class="card-meta"><span class="time">11 月 27 日 22:28</span><span class="tag ovs">海外</span><span class="tag pol">政策/协议</span><span class="tag eco">开源/生态</span><span class="tag muted">未入精选</span><span class="tag score">相关 45</span></div>
+      <h3 class="card-title">Unsloth 让本地 LLM 自动操控 Unreal Engine、Unity 与 Blender</h3>
+      <p class="card-sum">Unsloth 发布 Inkling 2 Mini GGUF，通过其 MCP 引擎方案让本地 LLM 自主控制 Unr…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c15" href="https://www.ithome.com/1/033/208.htm" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="0">
+      <div class="card-top"><span class="num">15</span><span class="src-chip">IT之家·人工智能</span></div>
+      <div class="card-meta"><span class="time">11 月 27 日 10:33</span><span class="tag dom">国内</span><span class="tag eco">开源/生态</span><span class="tag muted">未入精选</span><span class="tag score">相关 45</span></div>
+      <h3 class="card-title">豆包工作独家接入剪映官方插件，一句话即可剪辑视频</h3>
+      <p class="card-sum">豆包官方宣布豆包工作独家接入剪映官方插件，用户可一句话描述需求调用剪映完成剪辑，并通过对话继续修改或打开多轨草稿细调。…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c16" href="https://aihot.news/items/lbi2d8c0vplmucbojuktx0nfc" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="0">
+      <div class="card-top"><span class="num">16</span><span class="src-chip">X：面壁智能 OpenBMB (@OpenBMB)</span></div>
+      <div class="card-meta"><span class="time">11 月 26 日 20:58</span><span class="tag dom">国内</span><span class="tag eco">开源/生态</span><span class="tag muted">未入精选</span><span class="tag score">相关 42</span></div>
+      <h3 class="card-title">面壁智能展示本地找件 Agent「找件」</h3>
+      <p class="card-sum">开发者 worryzyy 基于 MiniCPM-V 4.7 1B 做出取件码找包裹 Agent「找件」，用户输入取件码…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c17" href="https://aihot.news/items/mjjxjk54ikx4lo1xil7e8g3gy" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">17</span><span class="src-chip">X：Thinking Machines (@thinkymachines)</span></div>
+      <div class="card-meta"><span class="time">11 月 26 日 04:42</span><span class="tag ovs">海外</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 41</span></div>
+      <h3 class="card-title">Unsloth 发布 Inkling 2 Mini GGUF 量化版本与本地运行指南</h3>
+      <p class="card-sum">Thinking Machines 转发 Unsloth 的消息：Inkling 2 Mini 现可通过多档 GGUF…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c18" href="https://aihot.news/items/owyfg64kop1ry53d3sqvdq54w" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">18</span><span class="src-chip">X：Aravind Srinivas（Perplexity CEO） (@AravSrinivas)</span></div>
+      <div class="card-meta"><span class="time">11 月 26 日 05:45</span><span class="tag ovs">海外</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 40</span></div>
+      <h3 class="card-title">Perplexity 推出 Time Machine，可将任意日期的网络原貌提供给模型</h3>
+      <p class="card-sum">Perplexity CEO Aravind Srinivas 宣布推出 Perplexity Time Machin…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c19" href="https://aihot.news/items/w5juhi15a06qni00w7ubhugdu" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="0">
+      <div class="card-top"><span class="num">19</span><span class="src-chip">X：百度 Baidu (@Baidu_Inc)</span></div>
+      <div class="card-meta"><span class="time">11 月 26 日 12:49</span><span class="tag dom">国内</span><span class="tag muted">未入精选</span><span class="tag score">相关 32</span></div>
+      <h3 class="card-title">百度ERNIE 5.5 Flash Preview获vLLM首日支持</h3>
+      <p class="card-sum">感谢 Tiezhen！很高兴看到 ERNIE 5.5 Flash Preview 在 @vllm_project 上获…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c20" href="https://aihot.news/items/b6abgtx0zjpscb7wl1y7xazn6" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="1" data-rel="0">
+      <div class="card-top"><span class="num">20</span><span class="src-chip">X：OpenRouter (@OpenRouter)</span></div>
+      <div class="card-meta"><span class="time">昨天 05:19</span><span class="tag ovs">海外</span><span class="tag pol">政策/协议</span><span class="tag muted">未入精选</span><span class="tag score">相关 31</span></div>
+      <h3 class="card-title">OpenRouter 服务器可生成图像视频</h3>
+      <p class="card-sum">同一台服务器还能用 OpenRouter 上的任意模型生成图像和视频，包括 Seedance：https://open…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a></div></section><section id="sec-2" class="section"><h2 class="sec-head" style="--c:#0d9488"><span class="dot" style="background:#0d9488"></span>行业动态<span class="sec-count">10</span></h2><div class="grid">    <a class="card" id="c21" href="https://aihot.news/items/tyaftgrvsk691gt0jrgbakchj" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="1" data-rel="1">
+      <div class="card-top"><span class="num">21</span><span class="src-chip">X：Clément Delangue（Hugging Face CEO） (@ClementDelangue)</span></div>
+      <div class="card-meta"><span class="time">11 月 27 日 22:56</span><span class="tag ovs">海外</span><span class="tag pol">政策/协议</span><span class="tag eco">开源/生态</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 70</span></div>
+      <h3 class="card-title">Hugging Face CEO：后训练开源模型可低成本达到前沿水平</h3>
+      <p class="card-sum">Hugging Face CEO Clément Delangue 发文称后训练正在兴起，人们开始意识到可以在自己的任…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c22" href="https://aihot.news/items/mu6t1yt0z3vt7tqkjkbbqvtyy" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">22</span><span class="src-chip">X：Kimi.ai (@Kimi_Moonshot)</span></div>
+      <div class="card-meta"><span class="time">11 月 27 日 11:22</span><span class="tag dom">国内</span><span class="tag eco">开源/生态</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 65</span></div>
+      <h3 class="card-title">Kimi 开放免费 API 额度支持全球科研</h3>
+      <p class="card-sum">月之暗面即日起推出 Kimi for Science 计划，入选科研团队可获免费 Kimi API 额度、最新模型访问…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c23" href="https://aihot.news/items/wpom9n107i0m7knuf6egy2nes" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">23</span><span class="src-chip">X：Rohan Paul (@rohanpaul_ai)</span></div>
+      <div class="card-meta"><span class="time">11 月 26 日 13:33</span><span class="tag dom">国内</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 64</span></div>
+      <h3 class="card-title">The Information：美国收紧芯片与 token 获取，中国 AI 实验室预期与美差距扩大</h3>
+      <p class="card-sum">据 The Information，中国头部 AI 实验室正同时失去海外租用 Nvidia 芯片和蒸馏美国模型的能力，…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c24" href="https://the-decoder.com/us-chip-access-curbs-and-anti-distillation-measures-are-reportedly-already-slowing-chinese-ai-labs/" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">24</span><span class="src-chip">The Decoder：AI News（RSS）</span></div>
+      <div class="card-meta"><span class="time">11 月 26 日 04:51</span><span class="tag dom">国内</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 63</span></div>
+      <h3 class="card-title">报道称美国芯片限制和反蒸馏措施已拖慢中国 AI 实验室</h3>
+      <p class="card-sum">The Information 报道称，自 9 月以来限制中国企业远程使用境外 Nvidia 芯片以及 OpenAI …</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c25" href="https://www.ithome.com/1/033/748.htm" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="1" data-rel="0">
+      <div class="card-top"><span class="num">25</span><span class="src-chip">IT之家·人工智能</span></div>
+      <div class="card-meta"><span class="time">11 月 27 日 21:06</span><span class="tag dom">国内</span><span class="tag pol">政策/协议</span><span class="tag eco">开源/生态</span><span class="tag muted">未入精选</span><span class="tag score">相关 63</span></div>
+      <h3 class="card-title">美团王兴：与微信小微合作按计划推进，预计明年 AI 资本开支将低于今年</h3>
+      <p class="card-sum">美团 CEO 王兴在业绩电话会上表示，与微信小微的合作按计划推进，双方聚焦本地服务场景，优先打磨微信生态内完整服务链路…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c26" href="https://the-decoder.com/after-openai-and-anthropic-shut-the-door-on-their-data-a-chinese-ai-developer-is-turning-to-google-and-meta-instead/" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">26</span><span class="src-chip">The Decoder：AI News（RSS）</span></div>
+      <div class="card-meta"><span class="time">11 月 26 日 23:45</span><span class="tag dom">国内</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 62</span></div>
+      <h3 class="card-title">在 OpenAI 和 Anthropic 封禁蒸馏数据后，月之暗面转向 Google 与 Meta 模型获取训练数据</h3>
+      <p class="card-sum">据 Reuters 援引消息人士报道，因美国封堵云漏洞、NVIDIA 限制出货且 OpenAI 与 Anthropic…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c27" href="https://www.ithome.com/1/032/562.htm" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="1" data-rel="0">
+      <div class="card-top"><span class="num">27</span><span class="src-chip">IT之家·人工智能</span></div>
+      <div class="card-meta"><span class="time">11 月 26 日 09:03</span><span class="tag dom">国内</span><span class="tag pol">政策/协议</span><span class="tag eco">开源/生态</span><span class="tag muted">未入精选</span><span class="tag score">相关 61</span></div>
+      <h3 class="card-title">三部委印发《新一代通信网建设实施方案》：探索大小模型协同、人机协同等网络运维新范式</h3>
+      <p class="card-sum">工业和信息化部联合国家网信办、国家发展改革委印发《新一代通信网建设实施方案》，提出探索大小模型协同、人机协同、机机协同…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c28" href="https://aihot.news/items/rlt60gq96bl1cf5b88o8rbj30" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="1" data-rel="0">
+      <div class="card-top"><span class="num">28</span><span class="src-chip">X：Rohan Paul (@rohanpaul_ai)</span></div>
+      <div class="card-meta"><span class="time">11 月 26 日 15:00</span><span class="tag dom">国内</span><span class="tag pol">政策/协议</span><span class="tag score">相关 59</span></div>
+      <h3 class="card-title">FT 报道 Nvidia 暂停向东南亚四国发运服务器</h3>
+      <p class="card-sum">据 FT 报道，Nvidia 已通知 Dell、Supermicro 等制造伙伴停止向马来西亚、新加坡、泰国和印尼发运…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c29" href="https://www.ithome.com/1/033/054.htm" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="1" data-rel="0">
+      <div class="card-top"><span class="num">29</span><span class="src-chip">IT之家·人工智能</span></div>
+      <div class="card-meta"><span class="time">11 月 26 日 19:13</span><span class="tag dom">国内</span><span class="tag pol">政策/协议</span><span class="tag muted">未入精选</span><span class="tag score">相关 58</span></div>
+      <h3 class="card-title">国家数据局就完善数据规则赋能人工智能创新发展公开征求意见</h3>
+      <p class="card-sum">国家数据局综合司发布《关于完善数据规则 赋能人工智能创新发展的若干意见》公开征求意见稿，自 11 月 26 日起向社会…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c30" href="https://aihot.news/items/z9bmgtfwzknwpbs76e8xgu6ij" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="1" data-rel="0">
+      <div class="card-top"><span class="num">30</span><span class="src-chip">X：Rohan Paul (@rohanpaul_ai)</span></div>
+      <div class="card-meta"><span class="time">11 月 27 日 15:07</span><span class="tag dom">国内</span><span class="tag pol">政策/协议</span><span class="tag muted">未入精选</span><span class="tag score">相关 57</span></div>
+      <h3 class="card-title">FT：美国新规令数百个亚洲数据中心项目面临许可审查与融资延迟</h3>
+      <p class="card-sum">FT 报道，数百个亚洲数据中心项目现在面临美国许可审查、融资延迟和更长的尽职调查。美国要求向把大量算力租给中国客户的数…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a></div></section><section id="sec-3" class="section"><h2 class="sec-head" style="--c:#d97706"><span class="dot" style="background:#d97706"></span>论文研究<span class="sec-count">10</span></h2><div class="grid">    <a class="card" id="c31" href="https://mp.weixin.qq.com/s/qUleB85D-VEQx4RO_Wfjsw" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">31</span><span class="src-chip">公众号：MiniMax（稀宇科技）</span></div>
+      <div class="card-meta"><span class="time">昨天 20:52</span><span class="tag dom">国内</span><span class="tag rel">★ AI4Science</span><span class="tag score">相关 64</span></div>
+      <h3 class="card-title">MiniMax 评估内部模型逆向能力：200 万行 Rust 克隆知名二进制分析软件</h3>
+      <p class="card-sum">MiniMax 发布对内部最智能模型逆向工程能力的内部评估报告，称模型可自主编排多智能体对闭源软件做端到端功能复刻，并…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c32" href="https://www.ithome.com/1/033/125.htm" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">32</span><span class="src-chip">IT之家·人工智能</span></div>
+      <div class="card-meta"><span class="time">11 月 26 日 22:58</span><span class="tag dom">国内</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 62</span></div>
+      <h3 class="card-title">腾讯 AI 平台 ORIDTP 从头设计双靶点多肽，成果以第一单位登上 Nature</h3>
+      <p class="card-sum">腾讯宣布其生命科学实验室的 AI for Science 研究成果于 11 月 25 日以第一单位登上《Nature》…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c33" href="https://www.ithome.com/1/034/158.htm" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">33</span><span class="src-chip">IT之家·人工智能</span></div>
+      <div class="card-meta"><span class="time">今天 16:47</span><span class="tag dom">国内</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 61</span></div>
+      <h3 class="card-title">MiniMax 披露内部模型逆向评估：编写 200 万行 Rust 复刻复杂闭源软件主要功能</h3>
+      <p class="card-sum">MiniMax 在公众号披露对内部最智能模型的逆向工程能力评估结果：模型自主调度 2000 个子智能体会话，编写约 2…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c34" href="https://aihot.news/items/h4doen92jmcpi6mq7rv5u46af" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="1" data-rel="1">
+      <div class="card-top"><span class="num">34</span><span class="src-chip">X：Rohan Paul (@rohanpaul_ai)</span></div>
+      <div class="card-meta"><span class="time">11 月 27 日 14:58</span><span class="tag ovs">海外</span><span class="tag pol">政策/协议</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 60</span></div>
+      <h3 class="card-title">Duke 论文：用户更喜欢迎合型 AI，准确型人格准确率 81.9% 却评分最低</h3>
+      <p class="card-sum">Duke 大学论文发现，人们把准确性优先的 AI 评价得比迎合版本更不受尊重、满意度更低，尽管它更能抵制错误答案。研究…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c35" href="https://aihot.news/items/j9lvxv6z63mlqjkvpzv38bupk" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">35</span><span class="src-chip">X：Rohan Paul (@rohanpaul_ai)</span></div>
+      <div class="card-meta"><span class="time">昨天 09:08</span><span class="tag dom">国内</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 58</span></div>
+      <h3 class="card-title">东北大学论文 RegretBench 发现编码智能体仅 15.2% 任务会在破坏状态前备份</h3>
+      <p class="card-sum">东北大学等机构论文提出 RegretBench，用 205 个来自真实数据丢失悔憾案例的任务测编码智能体的备份意识：六…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c36" href="https://mp.weixin.qq.com/s/kmuRdsd67fgM5suZaRm9gw" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">36</span><span class="src-chip">公众号：蚂蚁百灵（Ling）</span></div>
+      <div class="card-meta"><span class="time">11 月 26 日 11:00</span><span class="tag dom">国内</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 57</span></div>
+      <h3 class="card-title">LingSante-Live：蚂蚁百灵提出面向持续健康协作的多模态交互架构</h3>
+      <p class="card-sum">蚂蚁百灵提出 LingSante-Live 实时多模态健康交互架构，以全双工交互为中枢，融合持续视觉观测、非接触生理感…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c37" href="https://allenai.org/blog/where-scientists-draw-the-line-on-ai-agents" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="1" data-rel="1">
+      <div class="card-top"><span class="num">37</span><span class="src-chip">Ai2 / Allen Institute for AI（RSS）</span></div>
+      <div class="card-meta"><span class="time">11 月 25 日 16:00</span><span class="tag ovs">海外</span><span class="tag pol">政策/协议</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 55</span></div>
+      <h3 class="card-title">Ai2 访谈 17 位科学家：AI 智能体在科研中的信任边界在哪</h3>
+      <p class="card-sum">Ai2 访谈 17 位自然、应用与社会科学领域科学家，探讨 AI 智能体在科研中的责任边界，提出科学信任的五个维度：验…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c38" href="https://malspark.com/blog/malicious-gguf-models-hugging-face/" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">38</span><span class="src-chip">Hacker News：AI 热帖</span></div>
+      <div class="card-meta"><span class="time">11 月 27 日 00:00</span><span class="tag ovs">海外</span><span class="tag eco">开源/生态</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 53</span></div>
+      <h3 class="card-title">Hugging Face 上 5 个含隐藏恶意软件的 GGUF 模型累计下载 2428 次</h3>
+      <p class="card-sum">安全研究方 Malspark 对 Hugging Face 全部 3273389 个公开模型仓库扫描后，发现 5 个含…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c39" href="https://www.ithome.com/1/033/050.htm" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">39</span><span class="src-chip">IT之家·人工智能</span></div>
+      <div class="card-meta"><span class="time">11 月 26 日 18:52</span><span class="tag ovs">海外</span><span class="tag eco">开源/生态</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 53</span></div>
+      <h3 class="card-title">OpenAI 宣称证明矩阵乘法指数 ω 恰好为 9/4</h3>
+      <p class="card-sum">OpenAI 11 月 24 日宣称证明矩阵乘法指数 ω≥9/4，结合此前 10 月证得的 ω≤9/4，从而得到 ω=…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c40" href="https://aihot.news/items/w9mn8eh5cwzq4pi4u2b5yoo55" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">40</span><span class="src-chip">X：Rohan Paul (@rohanpaul_ai)</span></div>
+      <div class="card-meta"><span class="time">昨天 07:59</span><span class="tag ovs">海外</span><span class="tag eco">开源/生态</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 50</span></div>
+      <h3 class="card-title">Microsoft 论文 AGL-SKILL：编码智能体无额外指引下优化其他智能体，超越已发表技能优化方法</h3>
+      <p class="card-sum">Microsoft 论文 AGL-SKILL 发现，仅给定评分指标的编码智能体（Claude Code、Codex 或…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a></div></section><section id="sec-4" class="section"><h2 class="sec-head" style="--c:#db2777"><span class="dot" style="background:#db2777"></span>技巧与观点<span class="sec-count">10</span></h2><div class="grid">    <a class="card" id="c41" href="https://huggingface.co/blog/training-swarms" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">41</span><span class="src-chip">Hugging Face 官方团队博客</span></div>
+      <div class="card-meta"><span class="time">11 月 26 日 08:00</span><span class="tag dom">国内</span><span class="tag eco">开源/生态</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 71</span></div>
+      <h3 class="card-title">Hugging Face 教程：用 Qwen3-0.6B 训练四智能体集群学会通信</h3>
+      <p class="card-sum">Hugging Face 发布多智能体系列博客第一篇，用 TRL 在 Hugging Face Jobs 上复现 s³…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c42" href="https://www.together.ai/blog/distilling-kimi-into-qwen" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">42</span><span class="src-chip">Together AI 研究与产品博客（RSS）</span></div>
+      <div class="card-meta"><span class="time">11 月 26 日 08:00</span><span class="tag dom">国内</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 62</span></div>
+      <h3 class="card-title">Together AI 将 Kimi-K3.1-Pro 的老挝语翻译能力蒸馏进 Qwen3.8-27B</h3>
+      <p class="card-sum">Together AI 发现 Qwen3.8-27B 无法写老挝语，会以泰语作答，FLORES-200 上仅得 5.5…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c43" href="https://mp.weixin.qq.com/s/AOzbkjSG4LitswF8F2EzOA" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="0">
+      <div class="card-top"><span class="num">43</span><span class="src-chip">公众号：卡尔的AI沃茨</span></div>
+      <div class="card-meta"><span class="time">11 月 26 日 18:08</span><span class="tag dom">国内</span><span class="tag eco">开源/生态</span><span class="tag muted">未入精选</span><span class="tag score">相关 48</span></div>
+      <h3 class="card-title">用 AI 六步读懂陌生领域：以黎曼猜想证明为例的降维理解工作流</h3>
+      <p class="card-sum">作者借黎曼猜想被 Claude 协助攻克一事，分享一套六步学习法：先用 3Blue1Brown 风格动画立轮廓，再玩交…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c44" href="https://charlesponeill.com/posts/a-weekend-of-machine-mathematics/" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="0">
+      <div class="card-top"><span class="num">44</span><span class="src-chip">Charlie O’Neill 研究写作（RSS）</span></div>
+      <div class="card-meta"><span class="time">11 月 25 日 08:00</span><span class="tag dom">国内</span><span class="tag muted">未入精选</span><span class="tag score">相关 37</span></div>
+      <h3 class="card-title">Charlie O’Neill 复盘用 LLM 在一个周末取得多项数论新结果</h3>
+      <p class="card-sum">作者在 Levente Alpöge 发布黎曼假设形式化证明后，用 Codex 等模型在一个周末推进了 zeta 第六…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c45" href="https://aihot.news/items/jcdfpftbam647yhc210dbace9" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="1" data-rel="0">
+      <div class="card-top"><span class="num">45</span><span class="src-chip">X：Philipp Schmid（Google DeepMind 开发者体验） (@_philschmid)</span></div>
+      <div class="card-meta"><span class="time">11 月 26 日 21:30</span><span class="tag ovs">海外</span><span class="tag pol">政策/协议</span><span class="tag score">相关 36</span></div>
+      <h3 class="card-title">Philipp Schmid 撰文解释为何在 Skills 与 CLI 兴起后仍更看好 MCP</h3>
+      <p class="card-sum">Philipp Schmid 撰文解释为何在 Skills 和 CLI 流行后依然看好 MCP：Linear 和 No…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c46" href="https://www.ithome.com/1/033/141.htm" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="1" data-rel="0">
+      <div class="card-top"><span class="num">46</span><span class="src-chip">IT之家·人工智能</span></div>
+      <div class="card-meta"><span class="time">11 月 27 日 07:17</span><span class="tag ovs">海外</span><span class="tag pol">政策/协议</span><span class="tag muted">未入精选</span><span class="tag score">相关 35</span></div>
+      <h3 class="card-title">Anthropic 平台工程负责人莱斯谈 AI 如何改变工程师晋升与面试标准</h3>
+      <p class="card-sum">据《商业内幕》报道，Anthropic 平台工程负责人凯特琳·莱斯表示，AI 普及后项目完成时间的参考价值下降，其团队…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c47" href="https://aihot.news/items/erfig42u8ptt9vn92d3ogxa2i" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="1" data-rel="0">
+      <div class="card-top"><span class="num">47</span><span class="src-chip">X：Higgsfield AI (@higgsfield)</span></div>
+      <div class="card-meta"><span class="time">11 月 26 日 07:26</span><span class="tag ovs">海外</span><span class="tag pol">政策/协议</span><span class="tag muted">未入精选</span><span class="tag score">相关 34</span></div>
+      <h3 class="card-title">Higgsfield 讲解 MAGI-2 视频工作流，30 秒带声音视频成本 2.40 美元</h3>
+      <p class="card-sum">Higgsfield 发布迄今最完整的 MAGI-2 视频工作流教程，讲解如何用这款约 400B 参数的视频模型在 1…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c48" href="https://aihot.news/items/krw4z9l4wpr40jz7dwbiw23ju" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="1" data-rel="0">
+      <div class="card-top"><span class="num">48</span><span class="src-chip">X：Aravind Srinivas（Perplexity CEO） (@AravSrinivas)</span></div>
+      <div class="card-meta"><span class="time">今天 12:46</span><span class="tag ovs">海外</span><span class="tag pol">政策/协议</span><span class="tag muted">未入精选</span><span class="tag score">相关 34</span></div>
+      <h3 class="card-title">Perplexity CEO：平台上约 70% 的外部 token 消耗已来自 Computer 和 Teammates 智能体</h3>
+      <p class="card-sum">Perplexity CEO Aravind Srinivas 表示，上一个完整周 Perplexity 约 70% …</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c49" href="https://aihot.news/items/ss3cdbvtxljz85dbkocgppeej" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="1" data-rel="0">
+      <div class="card-top"><span class="num">49</span><span class="src-chip">X：Mustafa Suleyman（Microsoft AI CEO） (@mustafasuleyman)</span></div>
+      <div class="card-meta"><span class="time">昨天 04:27</span><span class="tag ovs">海外</span><span class="tag pol">政策/协议</span><span class="tag muted">未入精选</span><span class="tag score">相关 34</span></div>
+      <h3 class="card-title">Microsoft AI CEO Mustafa Suleyman 提出 AI Containment 的 10 条实用工程步骤</h3>
+      <p class="card-sum">Mustafa Suleyman 发文提出 AI Containment 的 10 条实用工程步骤，主张通过形式化验证…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c50" href="https://mp.weixin.qq.com/s/gCLncg5Ioebqh5qA7un33w" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="0">
+      <div class="card-top"><span class="num">50</span><span class="src-chip">公众号：月之暗面（Kimi）</span></div>
+      <div class="card-meta"><span class="time">11 月 27 日 14:24</span><span class="tag dom">国内</span><span class="tag muted">未入精选</span><span class="tag score">相关 34</span></div>
+      <h3 class="card-title">月之暗面分享用 Kimi 从创意到可玩小游戏原型的开发教程</h3>
+      <p class="card-sum">月之暗面发布用 Kimi 制作获客小游戏的教程，推荐 Kimi K3.1 Pro 模型和 Kimi Work、Kimi…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a></div></section>
+
+  <footer>
+    <p>本期共 50 条 · 数据源：<a href="https://aihot.news/" target="_blank" rel="noopener noreferrer">AIHOT</a>（https://aihot.news/）</p>
+    <p>生成时间：2026 年 11 月 29 日 22:25（北京时间） · 排序为本地加权结果，不代表 AI HOT 官方排序；引用数字/政策请以原文为准</p>
+  </footer>
+</main>
+<script>
+document.querySelectorAll('.filters button').forEach(function(b){
+  b.onclick=function(){
+    document.querySelectorAll('.filters button').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    var f=b.dataset.f;
+    document.querySelectorAll('.card,.radar-row').forEach(function(c){
+      var ok=true;
+      if(f==='dom')ok=c.dataset.dom==='1';
+      if(f==='pol')ok=c.dataset.pol==='1';
+      if(f==='rel')ok=c.dataset.rel==='1';
+      c.style.display=ok?'':'none';
+    });
+    document.querySelectorAll('.section').forEach(function(s){
+      var any=Array.prototype.some.call(s.querySelectorAll('.card'),function(c){return c.style.display!=='none'});
+      s.style.display=any?'':'none';
+    });
+    var rd=document.querySelector('.radar');
+    if(rd){var any2=Array.prototype.some.call(rd.querySelectorAll('.radar-row'),function(c){return c.style.display!=='none'});
+      rd.style.display=any2?'':'none';}
+  };
+});
+</script>
+</body>
+</html>

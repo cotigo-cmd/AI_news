@@ -8,10 +8,10 @@
   python gen_briefing_v2.py weekly [YYYY-MM-DD]   近 7 天回顾
 输出: AI_News_晚报_YYYY-MM-DD.html / AI_News_周报_YYYY-MM-DD.html
 """
-import json, datetime, urllib.request, urllib.error, urllib.parse, re, difflib, sys, os
+import json, datetime, urllib.request, urllib.error, urllib.parse, gzip, re, difflib, sys, os
 
-BASE = "https://aihot.virxact.com/api/v1"
-UA = "aihot-skill/1.2.1 (+https://aihot.virxact.com/aihot-skill/)"
+BASE = "https://aihot.news/api/v1"
+UA = "aihot-skill/1.2.1 (+https://aihot.news/aihot-skill/)"
 OUTDIR = os.path.dirname(os.path.abspath(__file__))
 BJ = datetime.timezone(datetime.timedelta(hours=8))
 
@@ -94,10 +94,16 @@ def has_kw(text, kw):
 
 # ============ 基础工具 ============
 def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    req = urllib.request.Request(url, headers={
+        "User-Agent": UA,
+        "Accept-Encoding": "gzip",
+    })
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
-            return json.loads(r.read().decode("utf-8")), r.status
+            data = r.read()
+            if r.headers.get("Content-Encoding", "").lower() == "gzip" or data[:2] == b"\x1f\x8b":
+                data = gzip.decompress(data)
+            return json.loads(data.decode("utf-8")), r.status
     except urllib.error.HTTPError as e:
         if e.code == 404:
             return None, 404
