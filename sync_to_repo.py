@@ -51,7 +51,7 @@ def copy_all():
             if f.endswith(".html"):
                 cp(os.path.join(sdir, f), os.path.join(ddir, f))
     # 生成脚本与模板
-    for f in ("gen_briefing.py", "live_template.html", "archive_index_template.html",
+    for f in ("gen_briefing.py", "sources.py", "live_template.html", "archive_index_template.html",
               "build_site.py", "sync_to_repo.py"):
         src = os.path.join(WS, f)
         if os.path.exists(src):

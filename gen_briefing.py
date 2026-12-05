@@ -10,8 +10,10 @@
 """
 import json, datetime, urllib.request, urllib.error, urllib.parse, gzip, re, difflib, sys, os
 
+import sources  # 多源采集层：AIHOT 主源 + 官方/媒体补充源 + 可信度分级
+
 BASE = "https://aihot.news/api/v1"
-UA = "aihot-skill/1.2.1 (+https://aihot.news/aihot-skill/)"
+UA = "aihot-api/2.0.0"   # 2.0.0 起旧 UA 返回 410 skill_retired（2026-11-30 停用 1.x）
 OUTDIR = os.path.dirname(os.path.abspath(__file__))
 BJ = datetime.timezone(datetime.timedelta(hours=8))
 
@@ -29,10 +31,15 @@ WEEKDAY_CN = ["周一", "周二", "周三", "周四", "周五", "周六", "周�
 
 # ============ 可调画像配置 ============
 PROFILE = {
-    # 权重合计 1.0；base=AIHOT 热度分，domain=AI4Science 硬相关，其余为增强项
-    "weights": {"base": 0.25, "domain": 0.25, "policy": 0.20, "domestic": 0.20, "eco": 0.10},
+    # 权重合计 1.0；base=AIHOT 热度分，cred=来源可信度分级（官方一手 > 专业媒体 > 聚合），
+    # domain=AI4Science 硬相关，policy/domestic/eco 为增强项
+    "weights": {"base": 0.17, "domain": 0.22, "policy": 0.18, "domestic": 0.18,
+                "eco": 0.10, "cred": 0.15},
     "caps": {"daily": 7, "weekly": 10},   # 每个版块最多展示条数
     "radar": {"daily": 5, "weekly": 8},
+    # 交叉验证：多源确认加分 / 单源低可信降权
+    "confirm_bonus": 4,       # 每多一个独立来源 +4 分，上限 8
+    "weak_penalty": 0.88,     # tier3 且仅单源：相关度打折，避免自媒体转述冒充事实
 }
 
 # 国内 / 海外：按新闻内容范围判定，不看发布者
@@ -110,21 +117,9 @@ def fetch(url):
         raise
 
 
-def fetch_items(mode, window, max_items):
-    out, cursor = [], None
-    while len(out) < max_items:
-        url = f"{BASE}/items?mode={mode}&window={window}&limit=100"
-        if cursor:
-            url += "&cursor=" + urllib.parse.quote(cursor, safe="")
-        d, _ = fetch(url)
-        if not d:
-            break
-        out.extend(d.get("items", []))
-        pg = d.get("page") or {}
-        cursor = pg.get("nextCursor")
-        if not pg.get("hasMore") or not cursor:
-            break
-    return out[:max_items]
+def fetch_items(mode, window, max_items, health=None):
+    """主源 AIHOT（含重试、ETag 缓存、失败兜底）。逻辑收敛在 sources.py。"""
+    return sources.fetch_aihot(mode, window, max_items, health=health)
 
 
 def esc(s):
@@ -175,10 +170,17 @@ def enrich(it):
                           or any(has_kw(text, k) for k in DOMAIN["theory"])) else None
     domain = dgroup is not None
     score = it.get("score") or 0
+    src = (it.get("source") or {}).get("name", "")
+    orig = (it.get("links") or {}).get("original") or ""
+    tier = it.get("_tier") or sources.tier_of(src, orig)
+    cred = sources.TIER_CRED.get(tier, 0.45)
     raw = (W["base"] * (score / 100.0) + W["domain"] * domain
-           + W["policy"] * pol + W["domestic"] * dom + W["eco"] * eco)
+           + W["policy"] * pol + W["domestic"] * dom + W["eco"] * eco
+           + W["cred"] * cred)
     it["_dom"], it["_pol"], it["_eco"] = dom, pol, eco
     it["_domain"], it["_dgroup"] = domain, dgroup
+    it["_tier"], it["_cred"] = tier, cred
+    it["_confirm"], it["_also"] = 1, []   # 交叉验证：独立来源数与其它来源名
     it["_rel"] = round(max(0.0, min(1.0, raw)) * 100)
     it["_time"] = bj_time(it)
     it["_insp"] = INSP.get(dgroup) or ("政策 / 协议信号，可能影响选题方向与合规边界。" if pol
@@ -194,26 +196,64 @@ def vkeys(it):
     return {x.lower().replace(" ", "") for x in VER_RE.findall(it.get("title") or "")}
 
 
+def _merge_dup(k, it):
+    """同一事件被多源报道：累计独立来源，并采纳更可信源的原始链接。"""
+    names = {(k.get("source") or {}).get("name", "")}
+    names.update(n for n in (k.get("_also") or []) if n)
+    nm = (it.get("source") or {}).get("name", "")
+    if nm and nm not in names:
+        k["_also"].append(nm)
+    k["_confirm"] = 1 + len([n for n in k["_also"] if n])
+    if it.get("_tier", 3) < k.get("_tier", 3):
+        orig = (it.get("links") or {}).get("original")
+        if orig:
+            k["links"] = {"original": orig, "aihot": (k.get("links") or {}).get("aihot")}
+        k["_tier"] = it["_tier"]
+
+
 def dedupe(items):
     items = sorted(items, key=lambda x: (-x["_rel"], -(x.get("score") or 0)))
     kept = []
     for it in items:
         t = norm(it.get("title"))
         vk = vkeys(it)
-        dup = False
+        hit = None
         for k in kept:
             ratio = difflib.SequenceMatcher(None, t, norm(k.get("title"))).ratio()
             if ratio > 0.72:
-                dup = True
+                hit = k
                 break
             # 同一版块内共享版本号（如 Genie 4）视为同一事件，避免同段重复占位
             if it.get("category") == k.get("category") and vk and (vk & vkeys(k)):
-                dup = True
+                hit = k
                 break
-        if dup:
+        if hit is not None:
+            _merge_dup(hit, it)
             continue
         kept.append(it)
     return kept
+
+
+def apply_cred(pool):
+    """交叉验证结算：多源确认加分，单源低可信降权；重排后返回。"""
+    for it in pool:
+        rel = it["_rel"] + min(8, PROFILE["confirm_bonus"] * (it.get("_confirm", 1) - 1))
+        if it.get("_tier") == 3 and it.get("_confirm", 1) == 1:
+            rel *= PROFILE["weak_penalty"]
+        it["_rel"] = int(round(max(0.0, min(100.0, rel))))
+    return sorted(pool, key=lambda x: (-x["_rel"], -(x.get("score") or 0)))
+
+
+def limit_source(pool, name, cap):
+    """单一补充源限量：arXiv 一次几十篇会把论文版块占满，压掉中文可读性更好的条目。"""
+    out, n = [], 0
+    for it in pool:
+        if (it.get("source") or {}).get("name") == name:
+            n += 1
+            if n > cap:
+                continue
+        out.append(it)
+    return out
 
 
 def cap_event(pool, limit=2):
@@ -244,6 +284,10 @@ def build_sections(pool, mode):
 # ============ 渲染 ============
 def tag_html(it):
     t = [f'<span class="tag {"dom" if it["_dom"] else "ovs"}">{"国内" if it["_dom"] else "海外"}</span>']
+    if it.get("_tier") == 1:
+        t.append('<span class="tag tier1">官方一手</span>')
+    if it.get("_confirm", 1) > 1:
+        t.append(f'<span class="tag confirm">多源 ×{it["_confirm"]}</span>')
     if it["_pol"]:
         t.append('<span class="tag pol">政策/协议</span>')
     if it["_eco"]:
@@ -256,11 +300,20 @@ def tag_html(it):
     return "".join(t)
 
 
+def src_label(it):
+    name = (it.get("source") or {}).get("name", "") or "未标注来源"
+    if it.get("_confirm", 1) > 1:
+        name += f' +{it["_confirm"] - 1}'
+    return name
+
+
 def card_html(idx, it):
     href = pick_href(it)
+    also = "、".join(it.get("_also") or [])
+    tip = f'另有来源报道：{also}' if also else src_label(it)
     return f'''    <a class="card" id="c{idx}" href="{esc(href)}" target="_blank" rel="noopener noreferrer"
        data-dom="{1 if it["_dom"] else 0}" data-pol="{1 if it["_pol"] else 0}" data-rel="{1 if it["_domain"] else 0}">
-      <div class="card-top"><span class="num">{idx}</span><span class="src-chip">{esc((it.get("source") or {}).get("name",""))}</span></div>
+      <div class="card-top"><span class="num">{idx}</span><span class="src-chip" title="{esc(tip)}">{esc(src_label(it))}</span></div>
       <div class="card-meta"><span class="time">{esc(it["_time"])}</span>{tag_html(it)}</div>
       <h3 class="card-title">{esc(it.get("title",""))}</h3>
       <p class="card-sum">{esc(truncate(it.get("summary","")))}</p>
@@ -342,6 +395,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Micr
 .tag.rel{background:#ede9fe;color:#6d28d9;border-color:#ddd6fe}
 .tag.muted{background:#f8fafc;color:#94a3b8;border-color:#eef2f7}
 .tag.score{background:#111827;color:#fff}
+.tag.tier1{background:#ecfdf5;color:#047857;border-color:#a7f3d0;font-weight:600}
+.tag.confirm{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+.src-health{font-size:12px;color:#94a3b8;margin-top:6px}
 .card-title{font-size:16px;font-weight:700;line-height:1.45;color:#0f172a}
 .card-sum{font-size:14px;color:#475569;flex:1}
 .card-link{font-size:13px;color:#2563eb;font-weight:600}
@@ -377,7 +433,8 @@ document.querySelectorAll('.filters button').forEach(function(b){
 
 
 def render(mode_label, title_human, subtitle, stats, total, dom_n, pol_n, rel_n,
-           sec, radar, lead_title, lead_para, gen_human, attrib_name, attrib_url):
+           sec, radar, lead_title, lead_para, gen_human, attrib_name, attrib_url,
+           src_health=""):
     # 全局连续编号
     gi, nav, sections_html = 0, [], []
     for li, label in enumerate(FIXED):
@@ -425,7 +482,7 @@ def render(mode_label, title_human, subtitle, stats, total, dom_n, pol_n, rel_n,
   </div>
   <div class="sec-line">{sec_line}</div>
   {lead_block}
-  <div class="profile">加权画像：AI4Science 相关性 &gt; 政策/协议 &gt; 国内 &gt; 热度 · 已去重，含未入精选条目（标签标注）</div>
+  <div class="profile">加权画像：AI4Science 相关性 &gt; 政策/协议 &gt; 国内 &gt; 来源可信度 &gt; 热度 · 已去重与同事件合并，「官方一手 / 多源 ×N」为可信度标注</div>
 </div></header>
 
 <nav class="nav"><div class="inner">
@@ -448,8 +505,9 @@ def render(mode_label, title_human, subtitle, stats, total, dom_n, pol_n, rel_n,
   {''.join(sections_html)}
 
   <footer>
-    <p>本期共 {total} 条 · 数据源：<a href="{esc(attrib_url)}" target="_blank" rel="noopener noreferrer">{esc(attrib_name)}</a>（{esc(attrib_url)}）</p>
-    <p>生成时间：{gen_human} · 排序为本地加权结果，不代表 AI HOT 官方排序；引用数字/政策请以原文为准</p>
+    <p>本期共 {total} 条 · 主源：<a href="{esc(attrib_url)}" target="_blank" rel="noopener noreferrer">{esc(attrib_name)}</a>（{esc(attrib_url)}）· 补充源：官方博客 / 预印本 / 专业媒体（卡片内标注等级）</p>
+    {f'<p class="src-health">采集状态：{esc(src_health)}</p>' if src_health else ''}
+    <p>生成时间：{gen_human} · 排序为本地加权结果，不代表 AI HOT 官方排序；标题摘要转述自第三方，引用数字/政策请回原文核对</p>
   </footer>
 </main>
 <script>{JS}</script>
@@ -472,11 +530,21 @@ def get_lead(today_str):
     return "", ""
 
 
+def build_pool(window, max_items, health):
+    """主源 + 补充源合并；主源为空时如实告警（仍尝试用补充源成稿）。"""
+    raw = fetch_items("all", window, max_items, health=health)
+    if not raw:
+        print("[WARN] 主源 AIHOT 无数据，仅使用补充源，覆盖度将下降")
+    extra = sources.collect_extra(window, health=health)
+    return [enrich(i) for i in (raw + extra)]
+
+
 def gen_daily(_arg=None):
     now = datetime.datetime.now(BJ)
     date_str = now.date().isoformat()
-    pool = [enrich(i) for i in fetch_items("all", "24h", 200)]
-    pool = cap_event(dedupe(pool))
+    health = []
+    pool = apply_cred(dedupe(build_pool("24h", 200, health)))
+    pool = cap_event(pool)
     sec = build_sections(pool, "daily")
     stats = {l: len(sec[l]) for l in FIXED}
     total = sum(stats.values())
@@ -484,6 +552,8 @@ def gen_daily(_arg=None):
     dom_n = sum(1 for i in displayed if i["_dom"])
     pol_n = sum(1 for i in displayed if i["_pol"])
     rel_n = sum(1 for i in displayed if i["_domain"])
+    t1_n = sum(1 for i in displayed if i.get("_tier") == 1)
+    multi_n = sum(1 for i in displayed if i.get("_confirm", 1) > 1)
     # 先编号再从展示条目里挑雷达（保证锚点有效）
     gi = 0
     for l in FIXED:
@@ -493,14 +563,19 @@ def gen_daily(_arg=None):
     radar = sorted(displayed, key=lambda x: -radar_score(x))[:PROFILE["radar"]["daily"]]
     lead_t, lead_p = get_lead(date_str)
     title_human = f"{now.year} 年 {now.month} 月 {now.day} 日 {WEEKDAY_CN[now.weekday()]}"
-    subtitle = f"过去 24 小时 · 共 {total} 条（已去重）· 国内 {dom_n} 条"
+    subtitle = (f"过去 24 小时 · 共 {total} 条（已去重）· 国内 {dom_n} 条"
+                f" · 官方一手 {t1_n} 条 · 多源确认 {multi_n} 条")
+    hl = sources.health_line(health)
+    sources.save_health(health, "daily")
     html = render("晚报", title_human, subtitle, stats, total, dom_n, pol_n, rel_n, sec, radar,
                   lead_t, lead_p, now.strftime("%Y 年 %m 月 %d 日 %H:%M（北京时间）"),
-                  "AIHOT", "https://aihot.news/")
+                  "AIHOT", "https://aihot.news/", src_health=hl)
     out = os.path.join(OUTDIR, f"AI_News_晚报_{date_str}.html")
     with open(out, "w", encoding="utf-8") as f:
         f.write(html)
-    print(f"[daily] {date_str} total={total} dom={dom_n} pol={pol_n} rel={rel_n} -> {out}")
+    print(f"[daily] {date_str} total={total} dom={dom_n} pol={pol_n} rel={rel_n} "
+          f"tier1={t1_n} multi={multi_n} -> {out}")
+    print(f"[sources] {hl}")
     return out
 
 
@@ -508,8 +583,9 @@ def gen_weekly(_arg=None):
     now = datetime.datetime.now(BJ)
     base_str = now.date().isoformat()
     start = now.date() - datetime.timedelta(days=6)
-    pool = [enrich(i) for i in fetch_items("all", "7d", 300)]
-    pool = cap_event(dedupe(pool))
+    health = []
+    pool = apply_cred(dedupe(build_pool("7d", 300, health)))
+    pool = cap_event(limit_source(pool, "arXiv", 6))
     sec = build_sections(pool, "weekly")
     stats = {l: len(sec[l]) for l in FIXED}
     total = sum(stats.values())
@@ -517,6 +593,8 @@ def gen_weekly(_arg=None):
     dom_n = sum(1 for i in displayed if i["_dom"])
     pol_n = sum(1 for i in displayed if i["_pol"])
     rel_n = sum(1 for i in displayed if i["_domain"])
+    t1_n = sum(1 for i in displayed if i.get("_tier") == 1)
+    multi_n = sum(1 for i in displayed if i.get("_confirm", 1) > 1)
     gi = 0
     for l in FIXED:
         for it in sec[l]:
@@ -524,14 +602,19 @@ def gen_weekly(_arg=None):
             it["_idx"] = gi
     radar = sorted(displayed, key=lambda x: -radar_score(x))[:PROFILE["radar"]["weekly"]]
     title_human = f"{now.year} 年 {now.month} 月 {now.day} 日（周回顾）"
-    subtitle = f"滚动聚合近 7 天（{start.month} 月 {start.day} 日 ~ {now.month} 月 {now.day} 日）· 共 {total} 条（已去重）· 国内 {dom_n} 条"
+    subtitle = (f"滚动聚合近 7 天（{start.month} 月 {start.day} 日 ~ {now.month} 月 {now.day} 日）"
+                f" · 共 {total} 条（已去重）· 国内 {dom_n} 条 · 官方一手 {t1_n} 条 · 多源确认 {multi_n} 条")
+    hl = sources.health_line(health)
+    sources.save_health(health, "weekly")
     html = render("周报", title_human, subtitle, stats, total, dom_n, pol_n, rel_n, sec, radar,
                   "", "", now.strftime("%Y 年 %m 月 %d 日 %H:%M（北京时间）"),
-                  "AIHOT", "https://aihot.news/")
+                  "AIHOT", "https://aihot.news/", src_health=hl)
     out = os.path.join(OUTDIR, f"AI_News_周报_{base_str}.html")
     with open(out, "w", encoding="utf-8") as f:
         f.write(html)
-    print(f"[weekly] {base_str} total={total} dom={dom_n} pol={pol_n} rel={rel_n} -> {out}")
+    print(f"[weekly] {base_str} total={total} dom={dom_n} pol={pol_n} rel={rel_n} "
+          f"tier1={t1_n} multi={multi_n} -> {out}")
+    print(f"[sources] {hl}")
     return out
 
 
