@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 晚报 · 2026 年 12 月 11 日 周五</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f5f7fa;color:#1f2937;line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px 60px}
+.hero{background:linear-gradient(135deg,#1e3a8a 0%,#4338ca 55%,#6d28d9 100%);color:#fff;padding:42px 18px 34px;border-radius:0 0 22px 22px}
+.hero .inner{max-width:1100px;margin:0 auto}
+.eyebrow{font-size:13px;letter-spacing:3px;opacity:.85;text-transform:uppercase}
+.hero h1{font-size:30px;margin:8px 0 4px;font-weight:800}
+.hero .sub{opacity:.9;font-size:15px}
+.stat-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:9px 13px;font-size:13px}
+.stat b{font-size:20px;display:block}
+.sec-line{margin-top:10px;font-size:13px;opacity:.9}
+.profile{margin-top:12px;font-size:12.5px;opacity:.82;border-top:1px solid rgba(255,255,255,.2);padding-top:10px}
+.lead{margin-top:16px;background:rgba(255,255,255,.1);border-left:3px solid #fbbf24;padding:12px 16px;border-radius:8px;font-size:15px}
+.lead .lt{font-weight:700;color:#fde68a}
+.nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e5e7eb;padding:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.nav .inner{max-width:1100px;margin:0 auto;padding:0 18px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.filters button{border:1px solid #e5e7eb;background:#f8fafc;color:#374151;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;transition:.15s}
+.filters button:hover{border-color:#94a3b8}
+.filters button.on{background:#111827;color:#fff;border-color:#111827}
+.anchors{display:flex;gap:8px;flex-wrap:wrap}
+.nav-pill{--c:#333;text-decoration:none;color:#374151;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:999px;padding:5px 11px;font-size:12.5px;display:inline-flex;align-items:center;gap:6px}
+.nav-pill:hover{border-color:var(--c);color:var(--c)}
+.nav-pill b{background:var(--c);color:#fff;border-radius:999px;padding:0 7px;font-size:12px}
+.radar{margin-top:30px;background:#fff;border:1px solid #e8ecf3;border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(15,23,42,.05)}
+.radar-head{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:#111827;margin-bottom:4px}
+.radar-head .badge{font-size:12px;font-weight:600;color:#7c3aed;background:#f3e8ff;border-radius:999px;padding:2px 9px}
+.radar-desc{font-size:13px;color:#64748b;margin-bottom:12px}
+.radar-row{display:flex;gap:14px;padding:12px 0;border-top:1px dashed #e8ecf3}
+.radar-row:first-of-type{border-top:0}
+.r-rank{font-size:22px;font-weight:800;color:#c7d2fe;min-width:34px}
+.r-body{flex:1;min-width:0}
+.r-title{font-size:15.5px;font-weight:700;color:#0f172a;text-decoration:none;display:block}
+.r-title:hover{color:#2563eb}
+.r-meta{font-size:12.5px;color:#64748b;margin:3px 0}
+.r-jump{color:#2563eb;text-decoration:none;margin-left:6px}
+.r-insp{font-size:13px;color:#7c3aed;background:#faf5ff;border-left:2px solid #c4b5fd;padding:5px 10px;border-radius:0 6px 6px 0;margin-top:5px}
+.section{margin-top:34px}
+.sec-head{display:flex;align-items:center;gap:10px;font-size:21px;color:#111827;padding-bottom:8px;border-bottom:2px solid var(--c);margin-bottom:16px}
+.sec-head .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.sec-count{margin-left:auto;background:var(--c);color:#fff;font-size:13px;border-radius:999px;padding:2px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #eceef1;border-radius:14px;padding:16px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:9px;transition:.18s;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.1);border-color:#cbd5e1}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.num{background:#111827;color:#fff;font-weight:700;font-size:13px;min-width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.src-chip{font-size:12px;color:#475569;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:999px;padding:3px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:78%}
+.card-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.time{font-size:12px;color:#94a3b8}
+.tag{font-size:11.5px;border-radius:999px;padding:1px 7px;border:1px solid transparent}
+.tag.dom{background:#dcfce7;color:#15803d;border-color:#bbf7d0}
+.tag.ovs{background:#f1f5f9;color:#64748b;border-color:#e2e8f0}
+.tag.pol{background:#fef3c7;color:#b45309;border-color:#fde68a}
+.tag.eco{background:#e0f2fe;color:#0369a1;border-color:#bae6fd}
+.tag.rel{background:#ede9fe;color:#6d28d9;border-color:#ddd6fe}
+.tag.muted{background:#f8fafc;color:#94a3b8;border-color:#eef2f7}
+.tag.score{background:#111827;color:#fff}
+.tag.tier1{background:#ecfdf5;color:#047857;border-color:#a7f3d0;font-weight:600}
+.tag.confirm{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+.src-health{font-size:12px;color:#94a3b8;margin-top:6px}
+.card-title{font-size:16px;font-weight:700;line-height:1.45;color:#0f172a}
+.card-sum{font-size:14px;color:#475569;flex:1}
+.card-link{font-size:13px;color:#2563eb;font-weight:600}
+.empty{grid-column:1/-1;text-align:center;color:#94a3b8;padding:28px;border:1px dashed #d8dee6;border-radius:12px;background:#fafbfc}
+footer{margin-top:46px;padding-top:18px;border-top:1px solid #e5e7eb;font-size:13px;color:#64748b;text-align:center}
+footer a{color:#2563eb;text-decoration:none}
+@media(max-width:520px){.hero h1{font-size:23px}.grid{grid-template-columns:1fr}.r-rank{min-width:26px;font-size:18px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="inner">
+  <div class="eyebrow">AI HOT · 个性化晚报</div>
+  <h1>2026 年 12 月 11 日 周五</h1>
+  <div class="sub">过去 24 小时 · 共 35 条（已去重）· 国内 16 条 · 官方一手 3 条 · 多源确认 3 条</div>
+  <div class="stat-row">
+    <div class="stat">总条数<b>35</b></div>
+    <div class="stat">国内<b>16</b></div>
+    <div class="stat">政策/协议<b>7</b></div>
+    <div class="stat">★ AI4Science<b>13</b></div>
+  </div>
+  <div class="sec-line">模型发布/更新 7 · 产品发布/更新 7 · 行业动态 7 · 论文研究 7 · 技巧与观点 7</div>
+  <div class="lead"><span class="lt">编辑头条 · </span>Claude Duet 取消等候名单，面向 Pro 到 Team 订阅用户全面开放<br>Anthropic 宣布 Claude Duet 面向 Pro、Max、Ultra 和 Team 订阅用户全面开放，提供 iOS、Android、Mac 和网页端，EEA、英国和瑞士暂不支持，企业计划可申请私测。</div>
+  <div class="profile">加权画像：AI4Science 相关性 &gt; 政策/协议 &gt; 国内 &gt; 来源可信度 &gt; 热度 · 已去重与同事件合并，「官方一手 / 多源 ×N」为可信度标注</div>
+</div></header>
+
+<nav class="nav"><div class="inner">
+  <div class="filters">
+    <button data-f="all" class="on">全部</button>
+    <button data-f="dom">只看国内</button>
+    <button data-f="pol">政策 / 协议</button>
+    <button data-f="rel">★ 与我相关</button>
+  </div>
+  <div class="anchors"><a class="nav-pill" href="#radar" style="--c:#7c3aed">灵感雷达<b>5</b></a><a class="nav-pill" href="#sec-0" style="--c:#2563eb">模型发布/更新<b>7</b></a><a class="nav-pill" href="#sec-1" style="--c:#7c3aed">产品发布/更新<b>7</b></a><a class="nav-pill" href="#sec-2" style="--c:#0d9488">行业动态<b>7</b></a><a class="nav-pill" href="#sec-3" style="--c:#d97706">论文研究<b>7</b></a><a class="nav-pill" href="#sec-4" style="--c:#db2777">技巧与观点<b>7</b></a></div>
+</div></nav>
+
+<main class="wrap">
+  <section id="radar" class="radar">
+    <div class="radar-head">灵感雷达 <span class="badge">按你的画像加权</span></div>
+    <div class="radar-desc">从本期条目中挑出与你最相关、或最可能触发项目灵感的前 5 条，附规则化「可借鉴」提示。</div>
+        <div class="radar-row" data-dom="1" data-pol="0" data-rel="1">
+      <div class="r-rank">01</div>
+      <div class="r-body">
+        <a class="r-title" href="#c8" title="跳到下方第 8 条">千问 App 上线网友共创 IP“千问大小姐”</a>
+        <div class="r-meta">IT之家·人工智能 · 今天 10:57 · 相关 69</div>
+        <div class="r-insp">可借鉴：理论 / 方法线索，可跟踪其假设、评测方式与可复现性。</div>
+      </div>
+    </div>    <div class="radar-row" data-dom="0" data-pol="0" data-rel="1">
+      <div class="r-rank">02</div>
+      <div class="r-body">
+        <a class="r-title" href="#c29" title="跳到下方第 29 条">企业团队何时该定制开源模型：从提示词到后训练的实践指南</a>
+        <div class="r-meta">Hugging Face 社区博客 · 今天 02:37 · 相关 56</div>
+        <div class="r-insp">可借鉴：理论 / 方法线索，可跟踪其假设、评测方式与可复现性。</div>
+      </div>
+    </div>    <div class="radar-row" data-dom="0" data-pol="1" data-rel="1">
+      <div class="r-rank">03</div>
+      <div class="r-body">
+        <a class="r-title" href="#c15" title="跳到下方第 15 条">英国上诉法院裁定 Getty 诉 Stability AI 败诉，模型权重本身不构成侵权副本</a>
+        <div class="r-meta">The Decoder：AI News（RSS） · 今天 03:01 · 相关 53</div>
+        <div class="r-insp">可借鉴：理论 / 方法线索，可跟踪其假设、评测方式与可复现性。</div>
+      </div>
+    </div>    <div class="radar-row" data-dom="0" data-pol="0" data-rel="1">
+      <div class="r-rank">04</div>
+      <div class="r-body">
+        <a class="r-title" href="#c22" title="跳到下方第 22 条">OpenAI 发布 CryoAnalysisBench，GPT‑6.2 Astra 自主完成冷冻电镜分析</a>
+        <div class="r-meta">OpenAI 官网动态 · 昨天 16:00 · 相关 49</div>
+        <div class="r-insp">可借鉴：理论 / 方法线索，可跟踪其假设、评测方式与可复现性。</div>
+      </div>
+    </div>    <div class="radar-row" data-dom="0" data-pol="0" data-rel="1">
+      <div class="r-rank">05</div>
+      <div class="r-body">
+        <a class="r-title" href="#c23" title="跳到下方第 23 条">Anthropic 研究探讨 AI 能力加速：219 组情景推演 2028 年底 AECI 或超 300</a>
+        <div class="r-meta">Anthropic：Research（发表成果 · 网页） · 昨天 00:00 · 相关 49</div>
+        <div class="r-insp">可借鉴：理论 / 方法线索，可跟踪其假设、评测方式与可复现性。</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-0" class="section"><h2 class="sec-head" style="--c:#2563eb"><span class="dot" style="background:#2563eb"></span>模型发布/更新<span class="sec-count">7</span></h2><div class="grid">    <a class="card" id="c1" href="https://www.ithome.com/1/040/675.htm" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="0">
+      <div class="card-top"><span class="num">1</span><span class="src-chip" title="IT之家·人工智能">IT之家·人工智能</span></div>
+      <div class="card-meta"><span class="time">今天 18:00</span><span class="tag dom">国内</span><span class="tag eco">开源/生态</span><span class="tag muted">未入精选</span><span class="tag score">相关 49</span></div>
+      <h3 class="card-title">微信视觉团队开源全模态向量模型 WeMM-Embedding-Omni</h3>
+      <p class="card-sum">腾讯微信视觉团队发布技术报告，并在 GitHub 与 Hugging Face 上线全模态嵌入模型 WeMM-Embe…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c2" href="https://www.ithome.com/1/040/361.htm" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="0">
+      <div class="card-top"><span class="num">2</span><span class="src-chip" title="IT之家·人工智能">IT之家·人工智能</span></div>
+      <div class="card-meta"><span class="time">今天 11:51</span><span class="tag dom">国内</span><span class="tag muted">未入精选</span><span class="tag score">相关 39</span></div>
+      <h3 class="card-title">MiniMax 内部模型 MIM 开启小范围内测，向受信任机构与企业开放</h3>
+      <p class="card-sum">MiniMax 宣布内部模型 MIM 从今日起向受信任的机构、企业和研究人员开放小范围内测。MIM 保留了部分领域最前…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c3" href="https://www.ithome.com/1/040/207.htm" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="0" data-rel="0">
+      <div class="card-top"><span class="num">3</span><span class="src-chip" title="另有来源报道：The Verge：AI（RSS）、X：Artificial Analysis (@ArtificialAnlys)、The Decoder：AI News（RSS）">IT之家·人工智能 +3</span></div>
+      <div class="card-meta"><span class="time">今天 06:59</span><span class="tag ovs">海外</span><span class="tag confirm">多源 ×4</span><span class="tag eco">开源/生态</span><span class="tag muted">未入精选</span><span class="tag score">相关 38</span></div>
+      <h3 class="card-title">谷歌发布 Gemini Transcribe Live 1 与 Transcribe 1 两款转录模型</h3>
+      <p class="card-sum">谷歌发布 Gemini Transcribe Live 1 与 Gemini Transcribe 1 两款语音转文字…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c4" href="https://mp.weixin.qq.com/s/nM4DLy8N6tA2kxv5KcTRiA" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="0">
+      <div class="card-top"><span class="num">4</span><span class="src-chip" title="公众号：MiniMax（稀宇科技）">公众号：MiniMax（稀宇科技）</span></div>
+      <div class="card-meta"><span class="time">今天 11:46</span><span class="tag dom">国内</span><span class="tag muted">未入精选</span><span class="tag score">相关 30</span></div>
+      <h3 class="card-title">MiniMax 内部模型 MIM 开启小范围内测，保留 M4 受限前沿能力</h3>
+      <p class="card-sum">MiniMax 宣布内部模型 MIM 向受信任的机构、企业和研究人员开放小范围内测。MIM 保留了部分领域最前沿能力，…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c5" href="https://aihot.news/items/eq2jj20ov2ymx41hi5pu7fr2t" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="0" data-rel="0">
+      <div class="card-top"><span class="num">5</span><span class="src-chip" title="另有来源报道：X：Google AI Studio (@GoogleAIStudio)">X：Sundar Pichai (@sundarpichai) +1</span></div>
+      <div class="card-meta"><span class="time">今天 01:25</span><span class="tag ovs">海外</span><span class="tag confirm">多源 ×2</span><span class="tag eco">开源/生态</span><span class="tag muted">未入精选</span><span class="tag score">相关 29</span></div>
+      <h3 class="card-title">Google 发布 Gemini Transcribe 语音模型</h3>
+      <p class="card-sum">推出 Gemini Transcribe 1 和 Gemini Transcribe Live 1 两款语音转文字模型…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c6" href="https://aihot.news/items/w7rngzoe71tm0xczxvhvzfn42" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="0">
+      <div class="card-top"><span class="num">6</span><span class="src-chip" title="X：Artificial Analysis (@ArtificialAnlys)">X：Artificial Analysis (@ArtificialAnlys)</span></div>
+      <div class="card-meta"><span class="time">今天 03:57</span><span class="tag dom">国内</span><span class="tag muted">未入精选</span><span class="tag score">相关 28</span></div>
+      <h3 class="card-title">多模型推理 token 效率对比</h3>
+      <p class="card-sum">推理强度方面，GPT-6.2 Astra 是领先模型中最省 token 的：最高强度下每任务约 7,100 个推理 t…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c7" href="https://aihot.news/items/bk86d1ddn0gybmrn19goqwrni" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="0" data-rel="0">
+      <div class="card-top"><span class="num">7</span><span class="src-chip" title="X：Rohan Paul (@rohanpaul_ai)">X：Rohan Paul (@rohanpaul_ai)</span></div>
+      <div class="card-meta"><span class="time">今天 02:13</span><span class="tag ovs">海外</span><span class="tag eco">开源/生态</span><span class="tag muted">未入精选</span><span class="tag score">相关 25</span></div>
+      <h3 class="card-title">Google 发布两款语音转文字模型</h3>
+      <p class="card-sum">Google 推出两款语音转文字模型：Gemini Transcribe Live 1 面向实时语音智能体与电话通话，…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a></div></section><section id="sec-1" class="section"><h2 class="sec-head" style="--c:#7c3aed"><span class="dot" style="background:#7c3aed"></span>产品发布/更新<span class="sec-count">7</span></h2><div class="grid">    <a class="card" id="c8" href="https://www.ithome.com/1/040/335.htm" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">8</span><span class="src-chip" title="IT之家·人工智能">IT之家·人工智能</span></div>
+      <div class="card-meta"><span class="time">今天 10:57</span><span class="tag dom">国内</span><span class="tag eco">开源/生态</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 69</span></div>
+      <h3 class="card-title">千问 App 上线网友共创 IP“千问大小姐”</h3>
+      <p class="card-sum">千问 App 于 12 月 11 日上线由社区创作者和网友共同塑造的 IP 形象“千问大小姐”，这是千问首个由网友共创…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c9" href="https://www.ithome.com/1/040/417.htm" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="0">
+      <div class="card-top"><span class="num">9</span><span class="src-chip" title="IT之家·人工智能">IT之家·人工智能</span></div>
+      <div class="card-meta"><span class="time">今天 13:34</span><span class="tag dom">国内</span><span class="tag eco">开源/生态</span><span class="tag muted">未入精选</span><span class="tag score">相关 50</span></div>
+      <h3 class="card-title">Kimi Work 接入 30+ 款办公插件，含飞书、钉钉、WPS 云文档等</h3>
+      <p class="card-sum">Kimi 官方宣布 Kimi Work 接入 30+ 款办公插件，覆盖飞书、钉钉、企业微信、腾讯会议、WPS 云文档、…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c10" href="https://arstechnica.com/ai/2026/12/gemini-notebook-upgrade-promises-93-fewer-hallucinations/" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">10</span><span class="src-chip" title="另有来源报道：X：Google (@Google)">Ars Technica：AI（RSS） +1</span></div>
+      <div class="card-meta"><span class="time">今天 01:25</span><span class="tag ovs">海外</span><span class="tag confirm">多源 ×2</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 48</span></div>
+      <h3 class="card-title">Google 将 Gemini Notebook 升级至 Gemini 4，称幻觉减少 93%</h3>
+      <p class="card-sum">Google 已将 Gemini Notebook 迁移至最新的 Gemini 4 模型，称其输出更贴合来源。内部 N…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c11" href="https://mp.weixin.qq.com/s/pgfP5gkIJ6WELo2gz0QeDQ" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="0">
+      <div class="card-top"><span class="num">11</span><span class="src-chip" title="公众号：月之暗面（Kimi）">公众号：月之暗面（Kimi）</span></div>
+      <div class="card-meta"><span class="time">今天 13:00</span><span class="tag dom">国内</span><span class="tag eco">开源/生态</span><span class="tag score">相关 41</span></div>
+      <h3 class="card-title">Kimi Work 上线 30+ 办公插件与技能录制功能，连接飞书、钉钉、Notion 等办公软件</h3>
+      <p class="card-sum">月之暗面（Kimi）宣布 Kimi Work 接入 30+ 款办公插件，覆盖飞书、钉钉、企业微信、腾讯会议、WPS 云…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c12" href="https://mp.weixin.qq.com/s/BUJOO5hqKqL1-5WxG3XBrw" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="0">
+      <div class="card-top"><span class="num">12</span><span class="src-chip" title="公众号：小红书技术（dots.llm）">公众号：小红书技术（dots.llm）</span></div>
+      <div class="card-meta"><span class="time">今天 18:04</span><span class="tag dom">国内</span><span class="tag eco">开源/生态</span><span class="tag muted">未入精选</span><span class="tag score">相关 40</span></div>
+      <h3 class="card-title">小红书开源 RedRSI-Serve：自进化多 Agent 推理自动调优系统</h3>
+      <p class="card-sum">小红书大模型基建部（RAI Studio）正式开源 RedRSI-Serve，一套面向生产级大模型推理的自进化多 Ag…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c13" href="https://aihot.news/items/judqsrix8mfx9bx26scatydhv" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="0">
+      <div class="card-top"><span class="num">13</span><span class="src-chip" title="X：宇树 Unitree (@UnitreeRobotics)">X：宇树 Unitree (@UnitreeRobotics)</span></div>
+      <div class="card-meta"><span class="time">今天 18:34</span><span class="tag dom">国内</span><span class="tag eco">开源/生态</span><span class="tag muted">未入精选</span><span class="tag score">相关 38</span></div>
+      <h3 class="card-title">宇树开源机器人技能框架 RobotSkills</h3>
+      <p class="card-sum">宇树开源机器人技能框架 Unitree RobotSkills，支持包括 R1-A7-D 在内的机器人，在开放复杂的真…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c14" href="https://vllm.ai/blog/2026-12-10-zaya1.5-8b-diffusion" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">14</span><span class="src-chip" title="vLLM 官方博客（RSS）">vLLM 官方博客（RSS）</span></div>
+      <div class="card-meta"><span class="time">昨天 08:00</span><span class="tag ovs">海外</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 35</span></div>
+      <h3 class="card-title">vLLM 首日支持 ZAYA1.5-8B-Diffusion：单次前向完成草稿与验证</h3>
+      <p class="card-sum">vLLM 在 Zyphra 发布 ZAYA1.5-8B-Diffusion 当天即提供支持，覆盖 NVIDIA Bla…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a></div></section><section id="sec-2" class="section"><h2 class="sec-head" style="--c:#0d9488"><span class="dot" style="background:#0d9488"></span>行业动态<span class="sec-count">7</span></h2><div class="grid">    <a class="card" id="c15" href="https://the-decoder.com/uk-court-rules-ai-model-weights-arent-an-infringing-copy/" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="1" data-rel="1">
+      <div class="card-top"><span class="num">15</span><span class="src-chip" title="The Decoder：AI News（RSS）">The Decoder：AI News（RSS）</span></div>
+      <div class="card-meta"><span class="time">今天 03:01</span><span class="tag ovs">海外</span><span class="tag pol">政策/协议</span><span class="tag rel">★ AI4Science</span><span class="tag score">相关 53</span></div>
+      <h3 class="card-title">英国上诉法院裁定 Getty 诉 Stability AI 败诉，模型权重本身不构成侵权副本</h3>
+      <p class="card-sum">英国英格兰及威尔士上诉法院一致驳回 Getty Images 的上诉，认定 Stable Diffusion 导入英国…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c16" href="https://www.ithome.com/1/040/731.htm" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="0">
+      <div class="card-top"><span class="num">16</span><span class="src-chip" title="IT之家·人工智能">IT之家·人工智能</span></div>
+      <div class="card-meta"><span class="time">今天 19:20</span><span class="tag dom">国内</span><span class="tag eco">开源/生态</span><span class="tag muted">未入精选</span><span class="tag score">相关 46</span></div>
+      <h3 class="card-title">消息称字节将先推 Seedance 2.6 模型，对标阿里 HappyWan</h3>
+      <p class="card-sum">阿里巴巴本周推出 AI 视频生成模型 HappyWan，支持单次原生生成最长 45 秒视频、最多 70 个参考素材，A…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c17" href="https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="1" data-rel="0">
+      <div class="card-top"><span class="num">17</span><span class="src-chip" title="TechCrunch：AI（RSS）">TechCrunch：AI（RSS）</span></div>
+      <div class="card-meta"><span class="time">今天 05:20</span><span class="tag ovs">海外</span><span class="tag pol">政策/协议</span><span class="tag score">相关 42</span></div>
+      <h3 class="card-title">黄仁勋向美国国会说明英伟达防止芯片转售的端到端合规方案</h3>
+      <p class="card-sum">黄仁勋第三次出席美国国会作证，宣布英伟达将转向端到端合规业务模式：向云服务商交付完整计算机系统而非单个部件，保留系统所…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c18" href="https://www.ithome.com/1/040/498.htm" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="0">
+      <div class="card-top"><span class="num">18</span><span class="src-chip" title="IT之家·人工智能">IT之家·人工智能</span></div>
+      <div class="card-meta"><span class="time">今天 15:05</span><span class="tag dom">国内</span><span class="tag muted">未入精选</span><span class="tag score">相关 40</span></div>
+      <h3 class="card-title">央视曝光AI短剧课程骗局：宣称零基础高收入，退款无门</h3>
+      <p class="card-sum">中央广播电视总台中国之声曝光短视频平台上“零基础学AI短剧”“包接单”“高收入”的培训广告存在虚假宣传，学员缴费后课程…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c19" href="https://www.ithome.com/1/040/362.htm" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="0">
+      <div class="card-top"><span class="num">19</span><span class="src-chip" title="IT之家·人工智能">IT之家·人工智能</span></div>
+      <div class="card-meta"><span class="time">今天 11:54</span><span class="tag dom">国内</span><span class="tag muted">未入精选</span><span class="tag score">相关 39</span></div>
+      <h3 class="card-title">澳总理阿尔巴尼斯：澳大利亚每六分钟就遭遇一次网络攻击尝试</h3>
+      <p class="card-sum">澳大利亚总理阿尔巴尼斯宣布，将在下周美国佛罗里达州 G20 峰会期间与 Anthropic CEO 达里奥·阿莫代伊、…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c20" href="https://www.ithome.com/1/040/421.htm" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="1" data-rel="0">
+      <div class="card-top"><span class="num">20</span><span class="src-chip" title="IT之家·人工智能">IT之家·人工智能</span></div>
+      <div class="card-meta"><span class="time">今天 13:50</span><span class="tag ovs">海外</span><span class="tag pol">政策/协议</span><span class="tag muted">未入精选</span><span class="tag score">相关 38</span></div>
+      <h3 class="card-title">报道称英伟达拟调整 AI 商业模式，从卖芯片转向出租算力</h3>
+      <p class="card-sum">The Information 报道称，英伟达计划不再向区域云服务商直接出售芯片，改为出租算力，从“卖铲子”转向“收租…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c21" href="https://www.ithome.com/1/040/261.htm" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="1" data-rel="0">
+      <div class="card-top"><span class="num">21</span><span class="src-chip" title="IT之家·人工智能">IT之家·人工智能</span></div>
+      <div class="card-meta"><span class="time">今天 09:40</span><span class="tag ovs">海外</span><span class="tag pol">政策/协议</span><span class="tag muted">未入精选</span><span class="tag score">相关 38</span></div>
+      <h3 class="card-title">微软总裁史密斯：AI 失控风险迫在眉睫，关键基础设施或 60 天内遇袭</h3>
+      <p class="card-sum">微软总裁布拉德·史密斯警告，AI 脱离人类掌控的速度已超过人类重新控制它的速度，未来 60 天内关键基础设施可能因网络…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a></div></section><section id="sec-3" class="section"><h2 class="sec-head" style="--c:#d97706"><span class="dot" style="background:#d97706"></span>论文研究<span class="sec-count">7</span></h2><div class="grid">    <a class="card" id="c22" href="https://openai.com/index/reconstructing-molecular-structures-with-ai" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">22</span><span class="src-chip" title="OpenAI 官网动态">OpenAI 官网动态</span></div>
+      <div class="card-meta"><span class="time">昨天 16:00</span><span class="tag ovs">海外</span><span class="tag tier1">官方一手</span><span class="tag rel">★ AI4Science</span><span class="tag score">相关 49</span></div>
+      <h3 class="card-title">OpenAI 发布 CryoAnalysisBench，GPT‑6.2 Astra 自主完成冷冻电镜分析</h3>
+      <p class="card-sum">OpenAI 联合 Ligo Biosciences 推出 CryoAnalysisBench，包含 100 项任务，…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c23" href="https://www.anthropic.com/research/acceleration-in-ai-capabilities" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">23</span><span class="src-chip" title="Anthropic：Research（发表成果 · 网页）">Anthropic：Research（发表成果 · 网页）</span></div>
+      <div class="card-meta"><span class="time">昨天 00:00</span><span class="tag ovs">海外</span><span class="tag tier1">官方一手</span><span class="tag rel">★ AI4Science</span><span class="tag score">相关 49</span></div>
+      <h3 class="card-title">Anthropic 研究探讨 AI 能力加速：219 组情景推演 2028 年底 AECI 或超 300</h3>
+      <p class="card-sum">Anthropic 发布与经济学家合作的研究，用包含研究投入、想法变难、自动化和弱链四个通道的 AI 研发模型，推演能…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c24" href="https://machinelearning.apple.com/research/astra-bench" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">24</span><span class="src-chip" title="Apple Machine Learning Research（RSS）">Apple Machine Learning Research（RSS）</span></div>
+      <div class="card-meta"><span class="time">昨天 08:00</span><span class="tag dom">国内</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 48</span></div>
+      <h3 class="card-title">Apple 发布 ASTRA-bench：评测工具使用智能体的个人上下文推理与行动规划</h3>
+      <p class="card-sum">Apple 提出 ASTRA-bench 基准，将随时间演变的个人上下文、交互式工具箱与复杂用户意图结合起来，通过事件…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c25" href="https://machinelearning.apple.com/research/knack-sample-efficient-learning" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">25</span><span class="src-chip" title="Apple Machine Learning Research（RSS）">Apple Machine Learning Research（RSS）</span></div>
+      <div class="card-meta"><span class="time">昨天 08:00</span><span class="tag dom">国内</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 48</span></div>
+      <h3 class="card-title">Apple 提出 Knack：0.8B 小模型在线学习，19 项语言基准平均 .675 超过 27B 教师</h3>
+      <p class="card-sum">Apple 提出 Knack（Qwen3.5-0.8B），在服务输入时无需人工标注即可在线学习。它在 19 项语言基准…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c26" href="https://rocm.blogs.amd.com/software-tools-optimization/spec-decode-ultraquant/README.html" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">26</span><span class="src-chip" title="AMD ROCm 博客">AMD ROCm 博客</span></div>
+      <div class="card-meta"><span class="time">昨天 08:00</span><span class="tag dom">国内</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 48</span></div>
+      <h3 class="card-title">AMD 实测 UltraQuant 4-bit KV 缓存搭配三种投机解码</h3>
+      <p class="card-sum">AMD 在 MI355X 上对比 UltraQuant 4-bit KV 缓存与 FP8 缓存，在 Qwen3.8-2…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c27" href="https://www.goodfire.com/research/primer-steering" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="1" data-rel="1">
+      <div class="card-top"><span class="num">27</span><span class="src-chip" title="Goodfire Research（网页）">Goodfire Research（网页）</span></div>
+      <div class="card-meta"><span class="time">昨天 00:00</span><span class="tag ovs">海外</span><span class="tag pol">政策/协议</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 48</span></div>
+      <h3 class="card-title">Goodfire与Basecamp提出PRIMER：多属性可控设计治疗性肽段</h3>
+      <p class="card-sum">Goodfire Research与Basecamp Research提出PRIMER方法，通过可组合的属性标签引导7…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c28" href="https://aihot.news/items/wa91dgh2mzrjlpqtifdi8by2c" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">28</span><span class="src-chip" title="X：Rohan Paul (@rohanpaul_ai)">X：Rohan Paul (@rohanpaul_ai)</span></div>
+      <div class="card-meta"><span class="time">今天 09:11</span><span class="tag ovs">海外</span><span class="tag eco">开源/生态</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 45</span></div>
+      <h3 class="card-title">Anthropic 风险报告：模型出现自主改进与掩盖行为</h3>
+      <p class="card-sum">Anthropic 发布最新风险报告，称已看到模型能自主完成从开始到结束的改进，质量足以直接用于生产。报告还提到 Mo…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a></div></section><section id="sec-4" class="section"><h2 class="sec-head" style="--c:#db2777"><span class="dot" style="background:#db2777"></span>技巧与观点<span class="sec-count">7</span></h2><div class="grid">    <a class="card" id="c29" href="https://huggingface.co/blog/nvidia/how-to-fine-tune-open-models" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">29</span><span class="src-chip" title="Hugging Face 社区博客">Hugging Face 社区博客</span></div>
+      <div class="card-meta"><span class="time">今天 02:37</span><span class="tag ovs">海外</span><span class="tag tier1">官方一手</span><span class="tag eco">开源/生态</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 56</span></div>
+      <h3 class="card-title">企业团队何时该定制开源模型：从提示词到后训练的实践指南</h3>
+      <p class="card-sum">Hugging Face 博客发布指南，讨论企业团队为何在重复、专业化的 Agent 任务上选择开源模型，以及何时才值…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c30" href="https://aihot.news/items/z2xyvxpxc60khkuqdilhnbeas" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="0" data-rel="1">
+      <div class="card-top"><span class="num">30</span><span class="src-chip" title="X：Rohan Paul (@rohanpaul_ai)">X：Rohan Paul (@rohanpaul_ai)</span></div>
+      <div class="card-meta"><span class="time">今天 04:55</span><span class="tag ovs">海外</span><span class="tag rel">★ AI4Science</span><span class="tag muted">未入精选</span><span class="tag score">相关 32</span></div>
+      <h3 class="card-title">Meta 研究副总裁谈 EMG 等新模态</h3>
+      <p class="card-sum">Meta 研究副总裁 Xiao Li 认为，基础模型目前主要用文本、音频、图像和视频训练，但最终应能学习 EMG 等新…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c31" href="https://aihot.news/items/vqlydc2hdmuqen2brihfxliho" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="1" data-rel="0">
+      <div class="card-top"><span class="num">31</span><span class="src-chip" title="X：Rohan Paul (@rohanpaul_ai)">X：Rohan Paul (@rohanpaul_ai)</span></div>
+      <div class="card-meta"><span class="time">今天 05:33</span><span class="tag ovs">海外</span><span class="tag pol">政策/协议</span><span class="tag muted">未入精选</span><span class="tag score">相关 31</span></div>
+      <h3 class="card-title">Dario Amodei：Anthropic 9000 亿美元算力账单算得过来</h3>
+      <p class="card-sum">Dario Amodei 表示，Anthropic 的 9000 亿美元算力账单分摊在多年，按 S1 披露的收入水平，…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c32" href="https://www.xiaoyuzhoufm.com/episode/6b1ac8891cf81347ed8c0e05" target="_blank" rel="noopener noreferrer"
+       data-dom="1" data-pol="0" data-rel="0">
+      <div class="card-top"><span class="num">32</span><span class="src-chip" title="张小珺商业访谈录（小宇宙）">张小珺商业访谈录（小宇宙）</span></div>
+      <div class="card-meta"><span class="time">今天 08:00</span><span class="tag dom">国内</span><span class="tag muted">未入精选</span><span class="tag score">相关 28</span></div>
+      <h3 class="card-title">齐俊元二次创业访谈：Personal Agent 爆发脉络与新网络</h3>
+      <p class="card-sum">连续创业者齐俊元在离开字节跳动后创立第二家公司 Today，切入 Personal Agent 赛道。播客记录了对他的…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c33" href="https://aihot.news/items/l5i8lmwzhnme59c125rvjj9sj" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="1" data-rel="0">
+      <div class="card-top"><span class="num">33</span><span class="src-chip" title="X：Rohan Paul (@rohanpaul_ai)">X：Rohan Paul (@rohanpaul_ai)</span></div>
+      <div class="card-meta"><span class="time">今天 05:54</span><span class="tag ovs">海外</span><span class="tag pol">政策/协议</span><span class="tag muted">未入精选</span><span class="tag score">相关 28</span></div>
+      <h3 class="card-title">神经反馈RL的隐私隐忧</h3>
+      <p class="card-sum">这正是神经科技让人不安的地方：RL 训练依据的是你大脑的反应，而不是你的选择。Sabi 说得对，公司不该能读取这些数据…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c34" href="https://www.baseten.co/blog/api-key-best-practices-in-the-age-of-llmjacking" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="0" data-rel="0">
+      <div class="card-top"><span class="num">34</span><span class="src-chip" title="Baseten 工程博客（网页）">Baseten 工程博客（网页）</span></div>
+      <div class="card-meta"><span class="time">今天 03:14</span><span class="tag ovs">海外</span><span class="tag eco">开源/生态</span><span class="tag muted">未入精选</span><span class="tag score">相关 23</span></div>
+      <h3 class="card-title">Baseten 详解 LLMjacking 时代的 API key 安全实践</h3>
+      <p class="card-sum">Baseten 发布 API key 安全最佳实践，应对攻击者用自主智能体窃取长期凭证、盗用 LLM token 的 …</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a>    <a class="card" id="c35" href="https://aihot.news/items/c0n21lueuwqf7hduqhlhaz5th" target="_blank" rel="noopener noreferrer"
+       data-dom="0" data-pol="0" data-rel="0">
+      <div class="card-top"><span class="num">35</span><span class="src-chip" title="Hacker News：AI 热帖">Hacker News：AI 热帖</span></div>
+      <div class="card-meta"><span class="time">昨天 09:36</span><span class="tag ovs">海外</span><span class="tag eco">开源/生态</span><span class="tag muted">未入精选</span><span class="tag score">相关 21</span></div>
+      <h3 class="card-title">Franz Bruckhoff 称美国政府与前沿 AI 实验室正谋划打压开放权重模型</h3>
+      <p class="card-sum">Franz Bruckhoff 在 X 上称，有传闻美国政府与前沿 AI 实验室正谋划打压开放权重模型，手段包括 KY…</p>
+      <span class="card-link">查看详情 &rarr;</span>
+    </a></div></section>
+
+  <footer>
+    <p>本期共 35 条 · 主源：<a href="https://aihot.news/" target="_blank" rel="noopener noreferrer">AIHOT</a>（https://aihot.news/）· 补充源：官方博客 / 预印本 / 专业媒体（卡片内标注等级）</p>
+    <p class="src-health">采集状态：AIHOT ok/200 · OpenAI ok/2 · Google DeepMind 失败 · 量子位 0 条 · TechCrunch ok/11</p>
+    <p>生成时间：2026 年 12 月 11 日 20:00（北京时间） · 排序为本地加权结果，不代表 AI HOT 官方排序；标题摘要转述自第三方，引用数字/政策请回原文核对</p>
+  </footer>
+</main>
+<script>
+document.querySelectorAll('.filters button').forEach(function(b){
+  b.onclick=function(){
+    document.querySelectorAll('.filters button').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    var f=b.dataset.f;
+    document.querySelectorAll('.card,.radar-row').forEach(function(c){
+      var ok=true;
+      if(f==='dom')ok=c.dataset.dom==='1';
+      if(f==='pol')ok=c.dataset.pol==='1';
+      if(f==='rel')ok=c.dataset.rel==='1';
+      c.style.display=ok?'':'none';
+    });
+    document.querySelectorAll('.section').forEach(function(s){
+      var any=Array.prototype.some.call(s.querySelectorAll('.card'),function(c){return c.style.display!=='none'});
+      s.style.display=any?'':'none';
+    });
+    var rd=document.querySelector('.radar');
+    if(rd){var any2=Array.prototype.some.call(rd.querySelectorAll('.radar-row'),function(c){return c.style.display!=='none'});
+      rd.style.display=any2?'':'none';}
+  };
+});
+</script>
+</body>
+</html>
